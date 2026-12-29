@@ -36,6 +36,15 @@
   --color-dark-surface-variant: #0d1017;
   --color-on-dark-surface-variant: #e5e5e5;
 
+  /*
+   * Landing page palette, "Warm Classic". To try another palette, change these
+   * four values: everything on the landing page is drawn from them and white.
+   */
+  --color-ink: #0b0b0c;
+  --color-band: #4a403c;
+  --color-paper: #e8dfcb;
+  --color-brand: #f2ae66;
+
   /* Lines and status */
   --color-outline: #8a919e;
   --color-outline-variant: #404752;
@@ -82,6 +91,7 @@
 @theme inline {
   --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-cormorant-garamond), ui-serif, Georgia, serif;
+  --font-poster: var(--font-bebas-neue), Impact, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -157,6 +167,27 @@
   --sidebar-ring: var(--color-amber-marigold);
 }
 
+/* The landing page's fonts and colours, for the shared components used on it too */
+.landing {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-poster);
+  --color-primary-text: var(--color-brand);
+  --color-surface-container-low: var(--color-ink);
+  --color-surface-container-high: rgb(255 255 255 / 0.15);
+  --color-outline-variant: rgb(255 255 255 / 0.3);
+  --focus: var(--color-ink);
+
+  font-family: var(--font-sans);
+  /* Bebas Neue has one weight, so stop the browser from drawing a fake bold */
+  font-synthesis: none;
+
+  /* A ring in the text colour of the section shows on every band */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -209,6 +240,31 @@
     line-height: 54px;
     letter-spacing: -0.75px;
   }
+}
+/* Condensed capitals for the landing page */
+@utility type-poster-lg {
+  font-family: var(--font-poster);
+  font-size: clamp(52px, 6.4vw, 96px);
+  line-height: 0.92;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+@utility type-poster-md {
+  font-family: var(--font-poster);
+  font-size: clamp(42px, 5vw, 64px);
+  line-height: 0.96;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+@utility type-poster-sm {
+  font-family: var(--font-poster);
+  font-size: 26px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
 }
 @utility type-headline-lg {
   font-family: var(--font-heading);

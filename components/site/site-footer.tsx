@@ -3,6 +3,7 @@ import { Logo } from "@/components/site/logo";
 import { MAIN_NAV } from "@/constants/routes";
 import { getShop } from "@/lib/data/shop";
 import { formatHours } from "@/lib/format";
+import { phoneHref } from "@/lib/links";
 
 export async function SiteFooter() {
   const shop = await getShop();
@@ -51,7 +52,7 @@ export async function SiteFooter() {
             <p>{shop.city}</p>
             <p>
               <a
-                href={`tel:${shop.phone.replace(/[^+\d]/g, "")}`}
+                href={phoneHref(shop.phone)}
                 className="tabular-nums hover:text-primary-text"
               >
                 {shop.phone}

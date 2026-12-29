@@ -7,7 +7,13 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import type { NavItem } from "@/types";
 
-export function MobileMenu({ nav }: { nav: readonly NavItem[] }) {
+export function MobileMenu({
+  nav,
+  buttonClassName,
+}: {
+  nav: readonly NavItem[];
+  buttonClassName?: string;
+}) {
   const currentHref = usePathname();
   const [open, setOpen] = useState(false);
   const container = useRef<HTMLDivElement>(null);
@@ -44,7 +50,10 @@ export function MobileMenu({ nav }: { nav: readonly NavItem[] }) {
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen(!open)}
-        className="flex size-10 items-center justify-center rounded-full border border-outline-variant transition-colors hover:bg-surface-container-high"
+        className={cn(
+          "flex size-10 items-center justify-center rounded-full border border-outline-variant transition-colors hover:bg-surface-container-high",
+          buttonClassName
+        )}
       >
         <Icon aria-hidden="true" className="size-4.5" />
       </button>

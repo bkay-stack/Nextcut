@@ -18,6 +18,7 @@ const buttonVariants = cva(
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
         cta: "bg-primary text-primary-foreground hover:bg-primary-hover",
+        brand: "bg-brand text-ink hover:bg-[color-mix(in_oklab,var(--color-brand),white_25%)]",
         glass: "glass text-foreground hover:bg-surface-container-high",
       },
       size: {
@@ -32,6 +33,7 @@ const buttonVariants = cva(
         "icon-sm":
           "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-9",
+        block: "h-11 gap-2 rounded-sm px-5 text-sm",
         pill: "h-10 gap-1.5 rounded-full px-6 text-xs tracking-[0.5px]",
       },
     },
