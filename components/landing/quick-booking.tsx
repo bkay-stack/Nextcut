@@ -24,7 +24,7 @@ export function QuickBooking({
     <Form
       action={ROUTES.booking}
       aria-labelledby="quick-booking-heading"
-      className="space-y-3 rounded-lg bg-band p-5 md:max-w-sm md:p-6 lg:row-start-1"
+      className="space-y-3 panel rounded-lg p-5 md:max-w-sm md:p-6"
     >
       <h2 id="quick-booking-heading" className="pb-2 text-xl">
         Make an appointment
@@ -46,9 +46,9 @@ export function QuickBooking({
         ))}
       </Select>
       <div className="flex items-center justify-between gap-3 pt-1">
-        <p className="text-xs/5 text-paper/80">
+        <p className="text-xs/5 text-on-surface-variant">
           Next opening
-          <span className="block text-sm text-paper tabular-nums">
+          <span className="block text-sm text-on-surface tabular-nums">
             {nextSlot}
           </span>
         </p>
@@ -73,7 +73,7 @@ function Select({
       <select
         aria-label={label}
         className={cn(
-          "h-11 w-full appearance-none rounded-sm border border-paper/50 bg-ink/30 pr-10 pl-3.5 text-base text-paper transition-colors hover:border-paper md:text-sm [&>option]:bg-ink",
+          "h-11 w-full appearance-none rounded-sm border border-outline bg-surface pr-10 pl-3.5 text-base transition-colors hover:border-on-surface md:text-sm",
           className
         )}
         {...props}

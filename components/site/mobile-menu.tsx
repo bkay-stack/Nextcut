@@ -44,7 +44,7 @@ export function MobileMenu({ nav }: { nav: readonly NavItem[] }) {
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen(!open)}
-        className="flex size-10 items-center justify-center rounded-sm border border-paper/60 bg-ink/30 transition-colors hover:bg-surface-container-high"
+        className="flex size-10 items-center justify-center rounded-sm border border-outline transition-colors hover:bg-surface-container-high"
       >
         <Icon aria-hidden="true" className="size-4.5" />
       </button>

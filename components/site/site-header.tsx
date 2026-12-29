@@ -11,25 +11,15 @@ export function SiteHeader({
   nav,
   action,
   menu,
-  overlay = false,
 }: {
   nav: readonly NavItem[];
   /** Shown before the booking button. */
   action?: ReactNode;
   /** Navigation for screens too narrow for the links, shown last. */
   menu?: ReactNode;
-  /** Sits on top of the photo that opens the page. */
-  overlay?: boolean;
 }) {
   return (
-    <header
-      className={cn(
-        "z-40",
-        overlay
-          ? "absolute inset-x-0 top-0"
-          : "sticky top-0 border-b border-outline-variant bg-ink/95 backdrop-blur-md"
-      )}
-    >
+    <header className="sticky top-0 z-40 border-b border-outline-variant bg-surface">
       <div className="mx-auto flex h-18 max-w-page items-center justify-between gap-4 px-5 md:h-24 md:px-12">
         <Logo />
 

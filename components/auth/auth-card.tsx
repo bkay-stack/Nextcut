@@ -53,7 +53,7 @@ export function AuthCard({ barbers }: { barbers: Barber[] }) {
       <div
         role="group"
         aria-label="Sign in or sign up"
-        className="grid grid-cols-2 gap-1.5 rounded border border-outline-variant bg-dark-surface p-1"
+        className="grid grid-cols-2 gap-1.5 rounded border border-outline-variant bg-surface-dim p-1"
       >
         {MODES.map(({ id, label }) => (
           <Button

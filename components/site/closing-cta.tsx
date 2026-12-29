@@ -7,7 +7,7 @@ export function ClosingCta() {
   return (
     <section
       aria-labelledby="closing-heading"
-      className="bg-dark-surface px-5 py-16 text-center md:py-24"
+      className="bg-surface-dim px-5 py-16 text-center md:py-24"
     >
       <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 md:gap-6">
         <p className="type-label-sm text-on-surface-variant uppercase">

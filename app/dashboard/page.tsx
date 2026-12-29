@@ -103,7 +103,7 @@ export default async function DashboardPage() {
         </UpcomingAppointmentProvider>
       </main>
 
-      <footer className="border-t border-outline-variant bg-dark-surface py-10">
+      <footer className="border-t border-outline-variant bg-surface-dim py-10">
         <div className="mx-auto flex max-w-page flex-col gap-2 px-5 md:flex-row md:items-center md:justify-between md:px-12">
           <p className="font-heading text-lg font-semibold">{SITE.name}</p>
           <p className="type-body-sm text-on-surface-variant">{shop.address}</p>

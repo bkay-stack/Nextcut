@@ -18,16 +18,19 @@
   --color-paper: #e9ecf1;
   --color-brand: #c99a4b;
 
-  /* Accent */
+  /*
+   * Colours by role. These are the navy pages; the .light block below has the
+   * values for white areas.
+   */
   --color-primary-hover: color-mix(in oklab, var(--color-brand), white 25%);
   --color-on-primary: var(--color-ink);
   --color-primary-text: var(--color-brand);
   --color-primary-container: color-mix(in srgb, var(--color-brand) 20%, var(--color-ink));
   --color-on-primary-container: color-mix(in srgb, var(--color-brand) 50%, white);
 
-  /* Surfaces: the page, bands and fields a step up, then cards */
+  /* The page, bands and fields, then cards */
   --color-surface: var(--color-ink);
-  --color-dark-surface: color-mix(in srgb, var(--color-band) 45%, var(--color-ink));
+  --color-surface-dim: color-mix(in srgb, var(--color-band) 45%, var(--color-ink));
   --color-surface-container-low: var(--color-band);
   --color-surface-container: color-mix(in srgb, var(--color-paper) 8%, var(--color-band));
   --color-surface-container-high: color-mix(in srgb, var(--color-paper) 15%, var(--color-band));
@@ -112,46 +115,69 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/*
- * Dark is the only theme. <html> always carries the `dark` class so that the
- * `dark:` styles inside components/ui apply.
- */
 :root {
   color-scheme: dark;
+  --primary: var(--color-brand);
+  /* Used as text, where the error fill is too dim to read on navy */
+  --destructive: #ffb4ab;
+}
 
+/* White areas: put `light` on the element, and everything inside it follows */
+.light {
+  color-scheme: light;
+  color: var(--color-on-surface);
+
+  --color-primary-hover: var(--color-band);
+  --color-on-primary: #ffffff;
+  --color-primary-text: color-mix(in srgb, var(--color-brand) 60%, var(--color-ink));
+  --color-primary-container: color-mix(in srgb, var(--color-brand) 20%, white);
+  --color-on-primary-container: color-mix(in srgb, var(--color-brand) 35%, var(--color-ink));
+  --color-surface: #ffffff;
+  --color-surface-dim: color-mix(in srgb, var(--color-paper) 50%, white);
+  --color-surface-container-low: #ffffff;
+  --color-surface-container: var(--color-paper);
+  --color-surface-container-high: color-mix(in srgb, var(--color-ink) 8%, var(--color-paper));
+  --color-on-surface: var(--color-ink);
+  --color-on-surface-variant: color-mix(in srgb, var(--color-ink) 75%, white);
+  --color-outline: color-mix(in srgb, var(--color-ink) 60%, white);
+  --color-outline-variant: color-mix(in srgb, var(--color-ink) 16%, white);
+
+  --primary: var(--color-ink);
+  --destructive: var(--color-error);
+}
+
+/* Listed for both so that each reads the role colours of its own area */
+:root,
+.light {
   --background: var(--color-surface);
   --foreground: var(--color-on-surface);
   --card: var(--color-surface-container-low);
   --card-foreground: var(--color-on-surface);
   --popover: var(--color-surface-container-low);
   --popover-foreground: var(--color-on-surface);
-  --primary: var(--color-brand);
   --primary-foreground: var(--color-on-primary);
   --secondary: var(--color-paper);
   --secondary-foreground: var(--color-ink);
-  --muted: var(--color-surface-container-low);
+  --muted: var(--color-surface-container);
   --muted-foreground: var(--color-on-surface-variant);
   --accent: var(--color-surface-container-high);
   --accent-foreground: var(--color-on-surface);
-  /* Used as text on dark surfaces, where the error fill is too dim to read */
-  --destructive: #ffb4ab;
   --border: var(--color-outline-variant);
   --input: var(--color-outline-variant);
-  /* Light gray shows around brass buttons as well as on the navy */
-  --ring: var(--color-paper);
+  --ring: var(--color-on-surface);
   --chart-1: var(--color-brand);
   --chart-2: var(--color-paper);
   --chart-3: var(--color-outline);
   --chart-4: var(--color-on-primary-container);
   --chart-5: var(--color-outline-variant);
-  --sidebar: var(--color-dark-surface);
+  --sidebar: var(--color-surface-dim);
   --sidebar-foreground: var(--color-on-surface);
-  --sidebar-primary: var(--color-brand);
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--color-on-primary);
   --sidebar-accent: var(--color-surface-container-high);
   --sidebar-accent-foreground: var(--color-on-surface);
   --sidebar-border: var(--color-outline-variant);
-  --sidebar-ring: var(--color-brand);
+  --sidebar-ring: var(--ring);
 }
 
 @layer base {
@@ -318,9 +344,9 @@
 /* Cards */
 @utility panel {
   background: var(--color-surface-container-low);
-  border: 1px solid transparent;
+  border: 1px solid var(--color-outline-variant);
 }
 @utility panel-accent {
   background: var(--color-surface-container-low);
-  border: 1px solid color-mix(in srgb, var(--color-brand) 60%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-brand) 80%, transparent);
 }

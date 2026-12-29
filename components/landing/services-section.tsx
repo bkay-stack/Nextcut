@@ -10,14 +10,14 @@ export function ServicesSection({ services }: { services: Service[] }) {
   return (
     <section
       aria-labelledby="services-heading"
-      className="bg-white py-16 text-ink [--ring:var(--color-ink)] md:py-28"
+      className="py-16 md:py-28"
     >
       <div className="mx-auto grid max-w-page gap-10 px-5 md:px-12 lg:grid-cols-[20rem_1fr] lg:gap-20">
         <div className="space-y-5 lg:sticky lg:top-12 lg:self-start">
           <h2 id="services-heading" className="type-display-md">
             Services & Prices
           </h2>
-          <p className="type-body-lg max-w-sm text-pretty text-ink/75">
+          <p className="type-body-lg max-w-sm text-pretty text-on-surface-variant">
             Pick a service to see open times. You don’t need an account to book.
           </p>
           <Link
@@ -28,7 +28,7 @@ export function ServicesSection({ services }: { services: Service[] }) {
           </Link>
         </div>
 
-        <ul className="divide-y divide-ink/15 border-y border-ink/15">
+        <ul className="divide-y divide-outline-variant border-y border-outline-variant">
           {services.map(({ id, name, summary, price, durationMinutes }) => (
             <li
               key={id}
@@ -36,18 +36,18 @@ export function ServicesSection({ services }: { services: Service[] }) {
             >
               <div className="space-y-1">
                 <h3 className="type-headline-md">{name}</h3>
-                <p className="type-body-md text-pretty text-ink/75">{summary}</p>
+                <p className="type-body-md text-pretty text-on-surface-variant">{summary}</p>
               </div>
               <p className="self-start text-right tabular-nums md:self-center">
                 <span className="type-headline-md block">{formatPrice(price)}</span>
-                <span className="type-body-md text-ink/75">
+                <span className="type-body-md text-on-surface-variant">
                   {durationMinutes} min
                 </span>
               </p>
               <Link
                 href={bookingHref({ service: id })}
                 className={cn(
-                  buttonVariants({ variant: "ink", size: "block" }),
+                  buttonVariants({ variant: "brand", size: "block" }),
                   "max-md:col-span-2 md:px-7"
                 )}
               >

@@ -6,11 +6,10 @@ import { MAIN_NAV, ROUTES } from "@/constants/routes";
 const SIGN_IN = { label: "Sign In", href: ROUTES.signIn };
 
 /** The header for everyone, signed in or not. */
-export function PublicHeader({ overlay }: { overlay?: boolean }) {
+export function PublicHeader() {
   return (
     <SiteHeader
       nav={MAIN_NAV}
-      overlay={overlay}
       action={
         <Link
           href={SIGN_IN.href}
