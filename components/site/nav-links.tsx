@@ -14,6 +14,10 @@ export function NavLinks({ nav }: { nav: readonly NavItem[] }) {
             key={href}
             href={href}
             aria-current={href === pathname ? "page" : undefined}
+            // Slides from link to link when the page changes: see motion.css
+            style={
+              href === pathname ? { viewTransitionName: "nav-current" } : undefined
+            }
             className="rounded-xs px-5 py-2 text-sm transition-colors hover:bg-surface-container-high aria-[current=page]:bg-on-surface aria-[current=page]:text-surface"
           >
             {label}

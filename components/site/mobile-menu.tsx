@@ -46,7 +46,11 @@ export function MobileMenu({ nav }: { nav: readonly NavItem[] }) {
         onClick={() => setOpen(!open)}
         className="flex size-10 items-center justify-center rounded-sm border border-outline transition-colors hover:bg-surface-container-high"
       >
-        <Icon aria-hidden="true" className="size-4.5" />
+        <Icon
+          key={String(open)}
+          aria-hidden="true"
+          className="size-4.5 duration-200 animate-in spin-in-90 fade-in-0"
+        />
       </button>
 
       <nav
@@ -55,7 +59,7 @@ export function MobileMenu({ nav }: { nav: readonly NavItem[] }) {
         hidden={!open}
         className="absolute inset-x-0 top-full border-b border-outline-variant bg-surface-container-low px-5 py-2 duration-surface-enter ease-atelier animate-in fade-in-0 md:px-12"
       >
-        <ul className="divide-y divide-outline-variant">
+        <ul className="stagger divide-y divide-outline-variant">
           {nav.map(({ label, href }) => (
             <li key={href}>
               <Link

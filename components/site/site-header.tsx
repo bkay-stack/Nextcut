@@ -19,7 +19,10 @@ export function SiteHeader({
   menu?: ReactNode;
 }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-outline-variant bg-surface">
+    <header
+      style={{ viewTransitionName: "site-header" }}
+      className="sticky top-0 z-40 border-b border-outline-variant bg-surface"
+    >
       <div className="mx-auto flex h-18 max-w-page items-center justify-between gap-4 px-5 md:h-24 md:px-12">
         <Logo />
 

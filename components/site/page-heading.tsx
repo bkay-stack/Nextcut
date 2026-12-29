@@ -10,7 +10,7 @@ export function PageHeading({
   children?: ReactNode;
 }) {
   return (
-    <div className="max-w-2xl space-y-3">
+    <div className="stagger max-w-2xl space-y-3">
       <p className="type-label-sm text-primary-text uppercase">{label}</p>
       <h1 className="max-md:type-display-md md:type-display-lg">{title}</h1>
       {children && (

@@ -10,7 +10,7 @@ export function Option({
   return (
     <label
       className={cn(
-        "panel relative cursor-pointer rounded transition-colors hover:border-primary has-checked:border-primary has-checked:ring-1 has-checked:ring-primary has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary",
+        "panel relative cursor-pointer rounded transition-[color,background-color,border-color,box-shadow,scale,translate] duration-200 hover:-translate-y-0.5 hover:border-primary active:scale-[0.97] has-checked:border-primary has-checked:ring-1 has-checked:ring-primary has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary",
         className
       )}
     >

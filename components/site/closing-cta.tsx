@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Reveal } from "@/components/motion/reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
@@ -9,7 +10,7 @@ export function ClosingCta() {
       aria-labelledby="closing-heading"
       className="bg-surface-dim px-5 py-16 text-center md:py-24"
     >
-      <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 md:gap-6">
+      <Reveal className="mx-auto flex max-w-3xl flex-col items-center gap-5 md:gap-6">
         <p className="type-label-sm text-on-surface-variant uppercase">
           Private Appointments
         </p>
@@ -29,7 +30,7 @@ export function ClosingCta() {
         >
           Book Your Appointment
         </Link>
-      </div>
+      </Reveal>
     </section>
   );
 }

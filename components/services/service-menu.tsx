@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { startTransition, useState, ViewTransition } from "react";
+import { Reveal } from "@/components/motion/reveal";
 import { ServiceCard } from "@/components/services/service-card";
 import { ALL, FilterPills } from "@/components/site/filter-pills";
 import { SERVICE_CATEGORIES } from "@/constants/booking";
@@ -19,14 +20,26 @@ export function ServiceMenu({ services }: { services: Service[] }) {
           label="Filter services"
           options={SERVICE_CATEGORIES}
           value={category}
-          onChange={setCategory}
+          // As a transition, so the cards left behind glide to their new places
+          onChange={(next) => startTransition(() => setCategory(next))}
         />
       </div>
       <ul className="grid gap-5 lg:grid-cols-2 lg:gap-8">
-        {shown.map((service) => (
-          <li key={service.id} className="lg:last:odd:col-span-2">
-            <ServiceCard service={service} />
-          </li>
+        {shown.map((service, index) => (
+          <ViewTransition
+            key={service.id}
+            update="tile"
+            exit="tile-out"
+            default="none"
+          >
+            <Reveal
+              as="li"
+              index={index % 2}
+              className="lg:last:odd:col-span-2"
+            >
+              <ServiceCard service={service} />
+            </Reveal>
+          </ViewTransition>
         ))}
       </ul>
     </div>

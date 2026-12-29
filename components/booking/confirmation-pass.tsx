@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { CalendarPlus, CircleCheck } from "lucide-react";
 import Link from "next/link";
 import { BarberPhoto } from "@/components/barbers/barber-photo";
+import { Burst } from "@/components/motion/burst";
 import { DirectionsLink } from "@/components/site/directions-link";
 import { PreviewNotice } from "@/components/site/preview-notice";
 import { buttonVariants } from "@/components/ui/button";
@@ -49,12 +50,13 @@ export function ConfirmationPass({ shop }: { shop: Shop }) {
   const { barber } = booking;
 
   return (
-    <article className="panel w-full max-w-xl space-y-6 rounded-md p-5 md:space-y-8 md:p-10">
+    <article className="rise stagger panel w-full max-w-xl space-y-6 rounded-md p-5 md:space-y-8 md:p-10">
       <div className="space-y-3 border-b border-outline-variant pb-6">
         <div className="flex items-center justify-between gap-4">
-          <p className="type-label-md inline-flex items-center gap-1.5 rounded-full bg-primary-container px-3.5 py-1 text-on-primary-container">
-            <CircleCheck aria-hidden="true" className="size-3.5" />
+          <p className="type-label-md relative inline-flex items-center gap-1.5 rounded-full bg-primary-container px-3.5 py-1 text-on-primary-container">
+            <CircleCheck aria-hidden="true" className="draw-check size-3.5" />
             Confirmed
+            <Burst />
           </p>
           <p className="type-title-md tabular-nums">
             <span className="sr-only">Reference </span>

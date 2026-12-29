@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { startTransition, useState, ViewTransition } from "react";
 import Image from "next/image";
+import { LookDialog } from "@/components/lookbook/look-dialog";
+import { Reveal } from "@/components/motion/reveal";
 import { ALL, FilterPills } from "@/components/site/filter-pills";
 import { PageHeading } from "@/components/site/page-heading";
 import { LOOKBOOK_CATEGORIES } from "@/constants/booking";
@@ -34,39 +36,49 @@ export function Gallery({
           label="Filter photos"
           options={LOOKBOOK_CATEGORIES}
           value={category}
-          onChange={setCategory}
+          // As a transition, so the photos left behind glide to their new places
+          onChange={(next) => startTransition(() => setCategory(next))}
         />
       </div>
       <ul className="grid grid-cols-2 gap-3 md:gap-6 lg:grid-cols-3">
         {shown.map((item, index) => (
-          <li
+          <ViewTransition
             key={item.id}
-            className="flex flex-col overflow-hidden rounded-md border border-outline-variant bg-surface-container-low"
+            update="tile"
+            exit="tile-out"
+            default="none"
           >
-            <div className="relative aspect-3/4">
-              <Image
-                src={item.imageUrl}
-                alt=""
-                fill
-                loading={index < 2 ? "eager" : "lazy"}
-                // Wide photos are cropped to the tile, so ask for a larger file
-                sizes={
-                  item.category === "atelier-space"
-                    ? "(min-width: 64rem) 66vw, 100vw"
-                    : "(min-width: 64rem) 33vw, 50vw"
-                }
-                className="object-cover"
-              />
-            </div>
-            <div className="flex flex-1 flex-col justify-between gap-1 p-3 md:p-4 lg:flex-row lg:items-center">
-              <h2 className="text-lg/6 font-heading font-semibold md:type-headline-sm">
-                {item.title}
-              </h2>
-              <p className="type-label-sm shrink-0 text-on-surface-variant">
-                {credit(item)}
-              </p>
-            </div>
-          </li>
+            <Reveal
+              as="li"
+              index={index % 3}
+              className="group/photo cursor-pointer flex flex-col overflow-hidden rounded-md border border-outline-variant bg-surface-container-low"
+            >
+              <div className="relative aspect-3/4 overflow-hidden">
+                <Image
+                  src={item.imageUrl}
+                  alt=""
+                  fill
+                  loading={index < 2 ? "eager" : "lazy"}
+                  // Wide photos are cropped to the tile, so ask for a larger file
+                  sizes={
+                    item.category === "atelier-space"
+                      ? "(min-width: 64rem) 66vw, 100vw"
+                      : "(min-width: 64rem) 33vw, 50vw"
+                  }
+                  className="object-cover photo-zoom"
+                />
+                <LookDialog item={item} credit={credit(item)} />
+              </div>
+              <div className="flex flex-1 flex-col justify-between gap-1 p-3 md:p-4 lg:flex-row lg:items-center">
+                <h2 className="text-lg/6 font-heading font-semibold md:type-headline-sm">
+                  {item.title}
+                </h2>
+                <p className="type-label-sm shrink-0 text-on-surface-variant">
+                  {credit(item)}
+                </p>
+              </div>
+            </Reveal>
+          </ViewTransition>
         ))}
       </ul>
     </div>

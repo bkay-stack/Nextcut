@@ -1,15 +1,25 @@
-import type { ReactNode } from "react";
 import { PreviewNotice } from "@/components/site/preview-notice";
 import { Button } from "@/components/ui/button";
 import { FIRST_AVAILABLE } from "@/constants/booking";
 import { formatDate, formatMoney, formatTime } from "@/lib/format";
 import type { Barber, BookingDraft, Cents } from "@/types";
 
-function Row({ label, children }: { label: string; children: ReactNode }) {
+/** Text that moves in again each time it is different. */
+function Changing({ children }: { children: string }) {
+  return (
+    <span key={children} className="swap-in inline-block">
+      {children}
+    </span>
+  );
+}
+
+function Row({ label, children }: { label: string; children: string }) {
   return (
     <div className="flex justify-between gap-4">
       <dt className="text-on-surface-variant">{label}</dt>
-      <dd className="text-right font-medium tabular-nums">{children}</dd>
+      <dd className="text-right font-medium tabular-nums">
+        <Changing>{children}</Changing>
+      </dd>
     </div>
   );
 }
@@ -49,7 +59,7 @@ export function Receipt({
         <Row label="Service">{service?.name ?? "Not chosen"}</Row>
         <Row label="Barber">{barberName ?? "Not chosen"}</Row>
         <Row label="Date & Time">{when.join(" • ") || "Not chosen"}</Row>
-        {service && <Row label="Duration">{service.durationMinutes} min</Row>}
+        {service && <Row label="Duration">{`${service.durationMinutes} min`}</Row>}
       </dl>
       <dl className="type-body-sm space-y-2 border-t border-outline-variant pt-4">
         {service && (
@@ -65,7 +75,9 @@ export function Receipt({
         <Row label="Atelier Towel & Tea">Complimentary</Row>
         <div className="type-title-lg flex justify-between gap-4 border-t border-outline-variant pt-3">
           <dt>Total Due at Atelier</dt>
-          <dd className="tabular-nums">{formatMoney(total)}</dd>
+          <dd className="tabular-nums">
+            <Changing>{formatMoney(total)}</Changing>
+          </dd>
         </div>
       </dl>
       <Button
