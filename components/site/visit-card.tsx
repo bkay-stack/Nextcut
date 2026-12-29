@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { DirectionsLink } from "@/components/site/directions-link";
+import { Reveal } from "@/components/motion/reveal";
 import { formatHours } from "@/lib/format";
 import type { Shop } from "@/types";
 
@@ -9,14 +10,14 @@ export function VisitCard({ shop }: { shop: Shop }) {
       aria-labelledby="visit-heading"
       className="mx-auto w-full max-w-page px-5 py-14 md:px-12 md:py-24"
     >
-      <div className="grid overflow-hidden rounded-md border border-outline-variant bg-surface-container-low lg:grid-cols-12">
-        <div className="relative h-48 sm:h-72 lg:col-span-7 lg:h-auto lg:min-h-95">
+      <Reveal className="grid overflow-hidden rounded-md border border-outline-variant bg-surface-container-low lg:grid-cols-12">
+        <div className="group/photo cursor-pointer relative h-48 overflow-hidden sm:h-72 lg:col-span-7 lg:h-auto lg:min-h-95">
           <Image
             src="/images/sample/map.jpg"
             alt=""
             fill
             sizes="(min-width: 64rem) 60vw, 100vw"
-            className="object-cover lg:object-bottom"
+            className="parallax photo-zoom object-cover lg:object-bottom"
           />
         </div>
         <div className="flex flex-col items-start gap-6 border-outline-variant p-6 max-lg:border-t md:p-10 lg:col-span-5 lg:border-l">
@@ -43,7 +44,7 @@ export function VisitCard({ shop }: { shop: Shop }) {
           </div>
           <DirectionsLink shop={shop} className="max-lg:w-full" />
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

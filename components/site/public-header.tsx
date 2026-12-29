@@ -13,9 +13,12 @@ export function PublicHeader() {
       action={
         <Link
           href={SIGN_IN.href}
-          className="hidden text-sm underline-offset-4 hover:underline lg:block"
+          className="group/link link-sweep type-headline-sm hidden py-1 lg:block"
         >
-          {SIGN_IN.label}
+          {/* Moves like the service names in the price list */}
+          <span className="block transition-transform duration-300 group-hover/link:translate-x-1">
+            {SIGN_IN.label}
+          </span>
         </Link>
       }
       menu={<MobileMenu nav={[...MAIN_NAV, SIGN_IN]} />}

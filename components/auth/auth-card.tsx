@@ -28,13 +28,13 @@ export function AuthCard({ barbers }: { barbers: Barber[] }) {
   return (
     <section
       aria-labelledby="auth-heading"
-      className="panel w-full max-w-md space-y-6 rounded-md p-6 md:space-y-8 md:p-10"
+      className="rise panel w-full max-w-md space-y-6 rounded-md p-6 md:space-y-8 md:p-10"
     >
       <div className="space-y-2">
         <p className="type-label-sm text-primary-text uppercase">
           Member Access
         </p>
-        <h1 id="auth-heading" className="type-display-md">
+        <h1 id="auth-heading" key={mode} className="swap-in type-display-md">
           {isSignIn ? "Enter the Sanctuary" : "Join the Atelier"}
         </h1>
         <p className="type-body-md text-on-surface-variant">
@@ -68,7 +68,7 @@ export function AuthCard({ barbers }: { barbers: Barber[] }) {
         ))}
       </div>
 
-      <form key={mode} method="post" className="space-y-5">
+      <form key={mode} method="post" className="stagger space-y-5">
         {!isSignIn && (
           <Field id="name" label="Full Name" autoComplete="name" required />
         )}

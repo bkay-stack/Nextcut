@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { startTransition, useState, type FormEvent } from "react";
 import { Clock } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { BarberPhoto } from "@/components/barbers/barber-photo";
@@ -94,10 +94,13 @@ export function BookingForm({
       durationMinutes: service.durationMinutes,
       total,
     });
-    // This page stays in memory after leaving it, so clear it for the next booking
-    booking.reset();
-    setShowErrors(false);
-    router.push(ROUTES.bookingConfirmed);
+    // This page stays in memory after leaving it, so clear it for the next
+    // booking. In one transition, so it is not seen empty on the way out.
+    startTransition(() => {
+      booking.reset();
+      setShowErrors(false);
+      router.push(ROUTES.bookingConfirmed);
+    });
   }
 
   return (
@@ -108,9 +111,10 @@ export function BookingForm({
       onSubmit={handleSubmit}
       className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12"
     >
-      <div className="space-y-10 lg:col-span-8 lg:space-y-12">
+      <div className="stagger space-y-10 lg:col-span-8 lg:space-y-12">
         <Step
           id="service"
+          done={completed.service}
           error={showErrors && !completed.service && "Choose a service."}
         >
           <div className="space-y-3">
@@ -137,7 +141,7 @@ export function BookingForm({
             ))}
           </div>
           {draft.service && draft.service.addOns.length > 0 && (
-            <fieldset>
+            <fieldset key={draft.service.id} className="swap-in">
               <legend className="type-label-md mb-1">
                 Add to your {draft.service.name}
               </legend>
@@ -164,6 +168,7 @@ export function BookingForm({
 
         <Step
           id="barber"
+          done={completed.barber}
           error={showErrors && !completed.barber && "Choose a barber."}
         >
           <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
@@ -207,6 +212,7 @@ export function BookingForm({
 
         <Step
           id="schedule"
+          done={completed.schedule}
           error={showErrors && !completed.schedule && "Choose a date and time."}
         >
           <div
@@ -236,7 +242,9 @@ export function BookingForm({
           <div
             role="radiogroup"
             aria-label="Time"
-            className="flex flex-wrap gap-3"
+            // New choices bring new times, so they come in again
+            key={`${draft.date} ${draft.barber} ${draft.service?.id}`}
+            className="stagger flex flex-wrap gap-3"
           >
             {slots.map(({ time }) => (
               <Option
@@ -260,7 +268,7 @@ export function BookingForm({
           )}
         </Step>
 
-        <Step id="details">
+        <Step id="details" done={completed.details}>
           <div className="grid gap-4 md:grid-cols-2 md:gap-6">
             <Field
               id="full-name"

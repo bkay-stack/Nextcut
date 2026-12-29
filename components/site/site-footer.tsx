@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/site/logo";
+import { Reveal } from "@/components/motion/reveal";
 import { MAIN_NAV } from "@/constants/routes";
 import { getShop } from "@/lib/data/shop";
 import { formatHours } from "@/lib/format";
@@ -10,7 +11,7 @@ export async function SiteFooter() {
 
   return (
     <footer className="border-t border-outline-variant bg-surface-dim py-10 md:py-16">
-      <div className="type-body-sm mx-auto grid max-w-page grid-cols-2 gap-x-6 gap-y-8 px-5 text-on-surface-variant md:px-12 lg:grid-cols-4 lg:gap-12">
+      <Reveal className="type-body-sm mx-auto grid max-w-page grid-cols-2 gap-x-6 gap-y-8 px-5 text-on-surface-variant md:px-12 lg:grid-cols-4 lg:gap-12">
         <div className="col-span-2 space-y-4 text-on-surface sm:col-span-1">
           <Logo />
           <p className="text-on-surface-variant">
@@ -60,7 +61,7 @@ export async function SiteFooter() {
             </p>
           </address>
         </div>
-      </div>
+      </Reveal>
     </footer>
   );
 }

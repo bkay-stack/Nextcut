@@ -14,7 +14,7 @@ export function ServiceCard({ service }: { service: Service }) {
   const category = SERVICE_CATEGORIES.find(({ id }) => id === service.category);
 
   return (
-    <article className="panel flex h-full flex-col justify-between gap-6 rounded-md p-5 md:p-8">
+    <article className="panel flex h-full flex-col justify-between gap-6 rounded-md p-5 transition-[translate,border-color] duration-300 hover:-translate-y-1.5 hover:border-brand md:p-8">
       <div className="space-y-4">
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1">

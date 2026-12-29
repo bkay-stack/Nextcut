@@ -9,13 +9,13 @@ import type { Barber } from "@/types";
 
 export function BarberCard({ barber }: { barber: Barber }) {
   return (
-    <article className="panel flex h-full flex-col justify-between gap-6 rounded-md p-5 md:p-6">
+    <article className="group/card panel flex h-full flex-col justify-between gap-6 rounded-md p-5 transition-[translate,border-color] duration-300 hover:-translate-y-1.5 hover:border-brand md:p-6">
       <div className="space-y-5">
         <div className="flex items-center gap-4">
           <BarberPhoto
             barber={barber}
             sizes="80px"
-            className="h-24 w-20 rounded text-4xl"
+            className="h-24 w-20 rounded text-4xl transition-[rotate,scale,background-color] duration-300 group-hover/card:scale-105 group-hover/card:-rotate-3 group-hover/card:bg-primary-container"
           />
           <div>
             <h2 className="type-headline-md">{barber.name}</h2>

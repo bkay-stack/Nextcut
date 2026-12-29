@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Reveal } from "@/components/motion/reveal";
 
 const PRINCIPLES = [
   {
@@ -25,7 +26,7 @@ export function Philosophy({ as: Heading = "h2" }: { as?: "h1" | "h2" }) {
       className="bg-surface-container-low py-14 md:py-24"
     >
       <div className="mx-auto grid max-w-page items-center gap-8 px-5 md:px-12 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-10">
-        <div className="space-y-2 lg:col-start-2 lg:space-y-3 lg:self-end">
+        <div className="stagger space-y-2 lg:col-start-2 lg:space-y-3 lg:self-end">
           <p className="type-label-sm text-on-surface-variant uppercase">
             Atelier Philosophy
           </p>
@@ -33,18 +34,28 @@ export function Philosophy({ as: Heading = "h2" }: { as?: "h1" | "h2" }) {
             Quiet Craftsmanship, Unhurried Ritual.
           </Heading>
         </div>
-        <div className="relative h-56 overflow-hidden rounded-md border border-outline-variant sm:h-80 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:h-115">
-          <Image
-            src="/images/sample/grooming-tools.jpg"
-            alt="Wooden combs, a stoneware bowl, scissors and a linen towel on a dark wood table"
-            fill
-            sizes="(min-width: 80rem) 560px, (min-width: 64rem) 45vw, 100vw"
-            className="object-cover"
-          />
-        </div>
+        <Reveal
+          kind="photo"
+          className="group/photo cursor-pointer relative h-56 overflow-hidden rounded-md border border-outline-variant sm:h-80 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:h-115"
+        >
+          <div className="absolute inset-0">
+            <Image
+              src="/images/sample/grooming-tools.jpg"
+              alt="Wooden combs, a stoneware bowl, scissors and a linen towel on a dark wood table"
+              fill
+              sizes="(min-width: 80rem) 560px, (min-width: 64rem) 45vw, 100vw"
+              className="parallax photo-zoom object-cover"
+            />
+          </div>
+        </Reveal>
         <ol className="divide-y divide-outline-variant border-y border-outline-variant lg:self-start">
           {PRINCIPLES.map(({ title, text }, index) => (
-            <li key={title} className="flex items-baseline gap-4 py-4 md:gap-10 md:py-5">
+            <Reveal
+              as="li"
+              key={title}
+              index={index}
+              className="flex items-baseline gap-4 py-4 md:gap-10 md:py-5"
+            >
               <span
                 aria-hidden="true"
                 className="type-headline-sm w-8 shrink-0 text-primary-text tabular-nums md:type-headline-md"
@@ -57,7 +68,7 @@ export function Philosophy({ as: Heading = "h2" }: { as?: "h1" | "h2" }) {
                   {text}
                 </p>
               </div>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </div>
