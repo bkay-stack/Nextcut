@@ -1,3 +1,5 @@
+import type { LookbookCategory, Service } from "@/types";
+
 /** Barber choice meaning "whoever is free first". */
 export const FIRST_AVAILABLE = "first-available";
 
@@ -21,6 +23,13 @@ export const LOOKBOOK_CATEGORIES = [
   { id: "beard-sculpt", label: "Beard Sculpt" },
   { id: "atelier-space", label: "Atelier Space" },
 ] as const;
+
+/** The service that gives the cut in a lookbook photo. */
+export const LOOKBOOK_SERVICES: Partial<Record<LookbookCategory, Service["id"]>> = {
+  "skin-fades": "haircut",
+  "tapered-afro": "haircut",
+  "beard-sculpt": "beard",
+};
 
 export const APPOINTMENT_STATUSES = [
   "confirmed",

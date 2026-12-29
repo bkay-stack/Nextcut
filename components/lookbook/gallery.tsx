@@ -2,6 +2,7 @@
 
 import { startTransition, useState, ViewTransition } from "react";
 import Image from "next/image";
+import { LookDialog } from "@/components/lookbook/look-dialog";
 import { Reveal } from "@/components/motion/reveal";
 import { ALL, FilterPills } from "@/components/site/filter-pills";
 import { PageHeading } from "@/components/site/page-heading";
@@ -66,6 +67,7 @@ export function Gallery({
                   }
                   className="object-cover photo-zoom"
                 />
+                <LookDialog item={item} credit={credit(item)} />
               </div>
               <div className="flex flex-1 flex-col justify-between gap-1 p-3 md:p-4 lg:flex-row lg:items-center">
                 <h2 className="text-lg/6 font-heading font-semibold md:type-headline-sm">

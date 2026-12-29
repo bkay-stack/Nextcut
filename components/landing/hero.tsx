@@ -1,7 +1,9 @@
 import { Fragment, Suspense, type CSSProperties } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { QuickBooking } from "@/components/landing/quick-booking";
 import { NextSlot } from "@/components/site/next-slot";
+import { ROUTES } from "@/constants/routes";
 import type { Barber, Service } from "@/types";
 
 const HEADLINE = ["Your Style.", "Your Identity.", "Your Barber."];
@@ -21,7 +23,7 @@ export function Hero({
       className="relative lg:grid lg:min-h-[clamp(42rem,100svh-6rem,52rem)] lg:content-center"
     >
       {/* Above the text on a phone, and the right half of a wide screen */}
-      <div className="group/photo cursor-pointer photo-wipe hero-photo relative h-72 overflow-hidden sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-1/2">
+      <div className="group/photo photo-wipe hero-photo relative h-72 overflow-hidden sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-1/2">
         {/*
           * Photo by Ato Aikins: https://unsplash.com/photos/9ORXOd7g01s
           * Cropped above another shop's logo on the cape.
@@ -36,6 +38,11 @@ export function Hero({
             className="photo-settle object-cover object-[50%_80%] lg:object-[55%_50%]"
           />
         </div>
+        <Link
+          href={ROUTES.booking}
+          aria-label="Book an appointment"
+          className="absolute inset-0 focus-visible:-outline-offset-4"
+        />
       </div>
 
       <div className="mx-auto w-full max-w-page px-5 py-10 md:px-12 md:py-14">

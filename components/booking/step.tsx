@@ -21,7 +21,7 @@ export function Step({
       id={`step-${id}`}
       tabIndex={-1}
       aria-labelledby={`step-${id}-heading`}
-      className="scroll-mt-20 space-y-4 outline-none md:scroll-mt-28"
+      className="scroll-mt-2 space-y-4 outline-none md:scroll-mt-4"
     >
       <div className="relative flex items-center justify-between gap-4 border-b border-outline-variant pb-3">
         <h2 id={`step-${id}-heading`} className="type-headline-md">

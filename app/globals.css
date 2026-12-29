@@ -156,6 +156,11 @@
     @apply font-sans;
     /* Bebas Neue has one weight, so stop the browser from drawing a fake bold */
     font-synthesis: none;
+    /* The sticky header's height, so pages and steps never open under it */
+    scroll-padding-top: 73px;
+    @variant md {
+      scroll-padding-top: 97px;
+    }
   }
   body {
     @apply bg-background text-foreground;
