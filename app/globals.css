@@ -4,127 +4,313 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Design tokens that become Tailwind utilities, e.g. bg-surface-container,
+ * p-gutter-md, rounded-md, ease-atelier, duration-surface-enter, max-w-page.
+ */
+@theme static {
+  /* Palette */
+  --color-obsidian-black: #000000;
+  --color-ice-periwinkle: #e0e7f5;
+  --color-amber-marigold: #fdb849;
+  --color-platinum-mist: #e5e5e5;
+  --color-pure-white: #ffffff;
+
+  /* Accent */
+  --color-primary-hover: #e09f31;
+  --color-on-primary: #000000;
+  --color-primary-text: #fdb849;
+  --color-primary-container: #442b00;
+  --color-on-primary-container: #ffddb1;
+  --color-on-secondary: #000000;
+
+  /* Surfaces */
+  --color-surface: #000000;
+  --color-surface-container-low: #151c26;
+  --color-surface-container: #1a1c1c;
+  --color-surface-container-high: #2a313b;
+  --color-on-surface: #ffffff;
+  --color-on-surface-variant: #e0e7f5;
+  --color-dark-surface: #151c26;
+  --color-on-dark-surface: #ffffff;
+  --color-dark-surface-variant: #0d1017;
+  --color-on-dark-surface-variant: #e5e5e5;
+
+  /* Lines and status */
+  --color-outline: #8a919e;
+  --color-outline-variant: #404752;
+  --color-success: #2a313b;
+  --color-on-success: #ffffff;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+
+  /* Shape: nothing goes past 16px except pills (rounded-full) */
+  --radius: 8px;
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 16px;
+  --radius-2xl: 16px;
+  --radius-3xl: 16px;
+  --radius-4xl: 16px;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-section-lg: 96px;
+  --spacing-page-margin: 24px;
+  --container-page: 1280px;
+
+  /* Heavy shadows are banned by the design system, so the utilities are removed */
+  --shadow-lg: initial;
+  --shadow-xl: initial;
+  --shadow-2xl: initial;
+
+  /* Motion */
+  --ease-atelier: cubic-bezier(0.2, 0, 0, 1);
+  --transition-duration-state-change: 150ms;
+  --transition-duration-surface-enter: 280ms;
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Fonts and the semantic colour names used by the shadcn/ui components */
 @theme inline {
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-cormorant-garamond), ui-serif, Georgia, serif;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/*
+ * Dark is the only theme. <html> always carries the `dark` class so that the
+ * `dark:` styles inside components/ui apply.
+ */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
+  color-scheme: dark;
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: var(--color-surface);
+  --foreground: var(--color-on-surface);
+  --card: var(--color-surface-container-low);
+  --card-foreground: var(--color-on-surface);
+  --popover: var(--color-surface-container-low);
+  --popover-foreground: var(--color-on-surface);
+  --primary: var(--color-amber-marigold);
+  --primary-foreground: var(--color-on-primary);
+  --secondary: var(--color-ice-periwinkle);
+  --secondary-foreground: var(--color-on-secondary);
+  --muted: var(--color-surface-container-low);
+  --muted-foreground: var(--color-on-surface-variant);
+  --accent: var(--color-surface-container-high);
+  --accent-foreground: var(--color-on-surface);
+  /* Used as text on dark surfaces, where the #ba1a1a error fill is too dim to read */
+  --destructive: #ffb4ab;
+  --border: var(--color-outline-variant);
+  --input: var(--color-outline-variant);
+  --ring: var(--color-amber-marigold);
+  --chart-1: var(--color-amber-marigold);
+  --chart-2: var(--color-ice-periwinkle);
+  --chart-3: var(--color-outline);
+  --chart-4: var(--color-on-primary-container);
+  --chart-5: var(--color-outline-variant);
+  --sidebar: var(--color-dark-surface-variant);
+  --sidebar-foreground: var(--color-on-surface);
+  --sidebar-primary: var(--color-amber-marigold);
+  --sidebar-primary-foreground: var(--color-on-primary);
+  --sidebar-accent: var(--color-surface-container-high);
+  --sidebar-accent-foreground: var(--color-on-surface);
+  --sidebar-border: var(--color-outline-variant);
+  --sidebar-ring: var(--color-amber-marigold);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
     @apply font-sans;
   }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/*
+ * Type scale. Each utility sets family, size, line height, weight and tracking.
+ * They are named type-* rather than text-* because cn() mistakes a custom
+ * text-* size for a colour and drops it when a text colour is also present.
+ * Display sizes and headline-lg use the mobile values below the md breakpoint.
+ */
+@utility type-display-lg {
+  font-family: var(--font-heading);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  @variant md {
+    font-size: 64px;
+    line-height: 68px;
+    letter-spacing: -1px;
+  }
+}
+@utility type-display-md {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 500;
+  letter-spacing: -0.25px;
+  @variant md {
+    font-size: 48px;
+    line-height: 54px;
+    letter-spacing: -0.75px;
+  }
+}
+@utility type-headline-lg {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  letter-spacing: -0.25px;
+  @variant md {
+    font-size: 36px;
+    line-height: 42px;
+    letter-spacing: -0.5px;
+  }
+}
+@utility type-headline-md {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  letter-spacing: -0.25px;
+}
+@utility type-headline-sm {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+@utility type-title-lg {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+@utility type-title-md {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+@utility type-body-lg {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+@utility type-body-md {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+@utility type-body-sm {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0.1px;
+}
+@utility type-label-lg {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+}
+@utility type-label-md {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+@utility type-label-sm {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+
+/* Glass surfaces, with the values used in the kit's screens */
+@utility glass {
+  background: linear-gradient(135deg, rgb(21 28 38 / 0.68) 0%, rgb(0 0 0 / 0.56) 100%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgb(224 231 245 / 0.18);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 0 -1px 0 rgb(229 229 229 / 0.1);
+}
+@utility glass-amber {
+  background: linear-gradient(135deg, rgb(253 184 73 / 0.14) 0%, rgb(21 28 38 / 0.56) 100%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgb(253 184 73 / 0.28);
+  box-shadow: inset 0 1px 0 rgb(224 231 245 / 0.18);
+}
+@utility glass-dark {
+  background: linear-gradient(135deg, rgb(0 0 0 / 0.78) 0%, rgb(21 28 38 / 0.58) 100%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgb(224 231 245 / 0.14);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
 }
