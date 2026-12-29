@@ -5,7 +5,7 @@ import { toCalendarFile } from "@/lib/calendar";
 import { getShop } from "@/lib/data/shop";
 
 const shop = await getShop();
-const barberIds = ["kwame-mensah", "malik-okafor", "zuri-diallo"];
+const barberIds = ["kevin", "evans", "tony"];
 // A Thursday
 const now = { date: "2027-01-07", time: "12:00" };
 
@@ -41,14 +41,14 @@ test("a service must finish before the shop closes", () => {
 });
 
 test("a barber's booked times are not offered, unless someone else is free", () => {
-  expect(times({ barberIds: ["kwame-mensah"] })).not.toContain("13:15");
+  expect(times({ barberIds: ["kevin"] })).not.toContain("13:15");
   expect(getOpenSlots({
     shop,
     barberIds,
     date: "2027-01-08",
     durationMinutes: 60,
     now,
-  })).toContainEqual({ time: "13:15", barberId: "malik-okafor" });
+  })).toContainEqual({ time: "13:15", barberId: "evans" });
 });
 
 test("the shop's clock is used, whatever the visitor's time zone", () => {
@@ -63,7 +63,7 @@ test("the calendar file holds the right moment in winter and summer", () => {
     reference: "NC-000001",
     serviceName: "Haircut",
     addOnNames: [],
-    barber: { name: "Kwame Mensah", title: "", imageUrl: "" },
+    barber: { name: "Kevin", title: "" },
     time: "11:00",
     durationMinutes: 45,
     total: 6500,

@@ -23,7 +23,7 @@ export function Hero({
           * Cropped above another shop's logo on the cape.
           */}
         <Image
-          src="/images/hero-barber.jpg"
+          src="/images/hero-haircut.jpg"
           alt="A barber trimming a client’s hairline with clippers"
           fill
           preload

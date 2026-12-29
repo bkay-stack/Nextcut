@@ -2,8 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { Clock } from "lucide-react";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { BarberPhoto } from "@/components/barbers/barber-photo";
 import { Option } from "@/components/booking/option";
 import { Receipt } from "@/components/booking/receipt";
 import { Step } from "@/components/booking/step";
@@ -164,13 +164,13 @@ export function BookingForm({
           id="barber"
           error={showErrors && !completed.barber && "Choose a barber."}
         >
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
             <Option
               name="barber"
               value={FIRST_AVAILABLE}
               checked={draft.barber === FIRST_AVAILABLE}
               onChange={() => booking.selectBarber(FIRST_AVAILABLE)}
-              className="flex flex-col items-center gap-2 p-4 text-center"
+              className="flex max-md:col-span-2 flex-col items-center gap-2 p-4 text-center"
             >
               <span className="flex size-12 items-center justify-center rounded-full bg-surface-container text-primary-text">
                 <Clock aria-hidden="true" className="size-5" />
@@ -180,25 +180,23 @@ export function BookingForm({
                 Any barber
               </span>
             </Option>
-            {barbers.map(({ id, name, rating, imageUrl }) => (
+            {barbers.map((barber) => (
               <Option
-                key={id}
+                key={barber.id}
                 name="barber"
-                value={id}
-                checked={draft.barber === id}
-                onChange={() => booking.selectBarber(id)}
+                value={barber.id}
+                checked={draft.barber === barber.id}
+                onChange={() => booking.selectBarber(barber.id)}
                 className="flex flex-col items-center gap-2 p-4 text-center"
               >
-                <Image
-                  src={imageUrl}
-                  alt=""
-                  width={96}
-                  height={96}
-                  className="size-12 rounded-full object-cover object-top"
+                <BarberPhoto
+                  barber={barber}
+                  sizes="48px"
+                  className="size-12 rounded-full"
                 />
-                <span className="type-label-md">{name}</span>
-                <span className="type-body-sm text-on-surface-variant tabular-nums">
-                  {rating.toFixed(1)} ★
+                <span className="type-label-md">{barber.name}</span>
+                <span className="type-body-sm text-on-surface-variant">
+                  {barber.title}
                 </span>
               </Option>
             ))}

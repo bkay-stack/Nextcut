@@ -1,15 +1,7 @@
 import type { Dashboard } from "@/types";
 
-const KWAME = {
-  id: "kwame-mensah",
-  name: "Kwame Mensah",
-  title: "Master Barber",
-  specialty: "Skin Fades & Scissor Architecture",
-  bio: "",
-  yearsExperience: 12,
-  rating: 4.9,
-  imageUrl: "/images/sample/kwame-mensah.jpg",
-};
+const KEVIN = { id: "kevin", name: "Kevin", title: "Barber" };
+const EVANS = { id: "evans", name: "Evans", title: "Barber" };
 
 const SAMPLE_DASHBOARD: Dashboard = {
   client: {
@@ -25,13 +17,13 @@ const SAMPLE_DASHBOARD: Dashboard = {
     address: "142 Mercer St, Suite 2B • New York, NY 10012",
   },
   preferredBarber: {
-    ...KWAME,
+    ...KEVIN,
     nextOpen: { date: "2027-01-08", time: "14:45" },
   },
   upcoming: {
     id: "sample-4",
     serviceName: "Haircut & Beard Ritual",
-    barber: KWAME,
+    barber: KEVIN,
     chair: "Chair 02",
     date: "2027-01-07",
     time: "11:00",
@@ -42,7 +34,7 @@ const SAMPLE_DASHBOARD: Dashboard = {
     {
       id: "sample-3",
       serviceName: "Signature Haircut",
-      barber: KWAME,
+      barber: KEVIN,
       chair: "Chair 02",
       date: "2026-12-17",
       time: "11:00",
@@ -52,7 +44,7 @@ const SAMPLE_DASHBOARD: Dashboard = {
     {
       id: "sample-2",
       serviceName: "Haircut & Beard Ritual",
-      barber: KWAME,
+      barber: KEVIN,
       chair: "Chair 02",
       date: "2026-11-25",
       time: "11:00",
@@ -62,7 +54,7 @@ const SAMPLE_DASHBOARD: Dashboard = {
     {
       id: "sample-1",
       serviceName: "VIP Grooming Package",
-      barber: { name: "Malik Okafor", title: "Master Barber", imageUrl: "" },
+      barber: EVANS,
       chair: "Chair 01",
       date: "2026-11-04",
       time: "15:30",

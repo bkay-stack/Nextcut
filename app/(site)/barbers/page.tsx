@@ -14,7 +14,7 @@ export default async function BarbersPage() {
         label="Master Artisans"
         title="Barber Profiles & Availability"
       />
-      <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {barbers.map((barber) => (
           <li key={barber.id}>
             <BarberCard barber={barber} />

@@ -5,7 +5,6 @@ import Image from "next/image";
 import { ALL, FilterPills } from "@/components/site/filter-pills";
 import { PageHeading } from "@/components/site/page-heading";
 import { LOOKBOOK_CATEGORIES } from "@/constants/booking";
-import { firstName } from "@/lib/format";
 import type { Barber, LookbookCategory, LookbookItem } from "@/types";
 
 export function Gallery({
@@ -23,7 +22,7 @@ export function Gallery({
   function credit({ barberId, category }: LookbookItem) {
     const barber = barbers.find(({ id }) => id === barberId);
     return barber
-      ? `By ${firstName(barber.name)}`
+      ? `By ${barber.name}`
       : LOOKBOOK_CATEGORIES.find(({ id }) => id === category)?.label;
   }
 

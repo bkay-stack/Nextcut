@@ -2,8 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 import { CalendarPlus, CircleCheck } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import { BarberPhoto } from "@/components/barbers/barber-photo";
 import { DirectionsLink } from "@/components/site/directions-link";
 import { PreviewNotice } from "@/components/site/preview-notice";
 import { buttonVariants } from "@/components/ui/button";
@@ -71,12 +71,10 @@ export function ConfirmationPass({ shop }: { shop: Shop }) {
       </div>
 
       <div className="flex items-center gap-4 rounded border border-outline-variant bg-surface-container-low p-4 md:gap-5 md:p-5">
-        <Image
-          src={barber.imageUrl}
-          alt=""
-          width={128}
-          height={160}
-          className="h-20 w-16 shrink-0 rounded object-cover object-top"
+        <BarberPhoto
+          barber={barber}
+          sizes="64px"
+          className="h-20 w-16 rounded text-3xl"
         />
         <div className="min-w-0 flex-1 space-y-1">
           <h2 className="type-headline-sm">{barber.name}</h2>

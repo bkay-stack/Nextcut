@@ -3,12 +3,11 @@ import type {
   LookbookItem,
   Service,
   Shop,
-  Testimonial,
 } from "@/types";
 
 /*
- * Sample data until there is a database. The shop, its people, the ratings and
- * the quotes are all invented, so replace every one of them before launch.
+ * Sample data until there is a database. The barbers
+ * are real. Everything else is invented, so replace it before launch.
  */
 
 const SHOP: Shop = {
@@ -97,37 +96,12 @@ const SERVICES: Service[] = [
   },
 ];
 
+/** The real barbers. Add an imageUrl to each once there are photos. */
 const BARBERS: Barber[] = [
-  {
-    id: "kwame-mensah",
-    name: "Kwame Mensah",
-    title: "Founder & Master Barber",
-    specialty: "Skin Fades & Scissor Architecture",
-    bio: "Trained in London and Accra, Kwame brings architectural discipline to skin fades, scissor-over-comb crowns, and tailored texture balancing.",
-    yearsExperience: 12,
-    rating: 4.9,
-    imageUrl: "/images/sample/kwame-mensah.jpg",
-  },
-  {
-    id: "malik-okafor",
-    name: "Malik Okafor",
-    title: "Senior Beard Specialist",
-    specialty: "Beard Sculpting & Hot Towel Shave",
-    bio: "Renowned for razor-sharp beard geometry, sensitive-skin hot towel shaves, and calm, restorative grooming rituals.",
-    yearsExperience: 9,
-    rating: 5,
-    imageUrl: "/images/sample/malik-okafor.jpg",
-  },
-  {
-    id: "zuri-diallo",
-    name: "Zuri Diallo",
-    title: "Texture & Taper Artisan",
-    specialty: "Tapered Afro & Scalp Rituals",
-    bio: "Specializes in sculpted tapered afros, natural coil definition, and holistic botanical scalp care.",
-    yearsExperience: 8,
-    rating: 4.9,
-    imageUrl: "/images/sample/zuri-diallo.jpg",
-  },
+  { id: "kevin", name: "Kevin", title: "Barber" },
+  { id: "evans", name: "Evans", title: "Barber" },
+  { id: "tony", name: "Tony", title: "Barber" },
+  { id: "dubi", name: "Dubi", title: "Barber" },
 ];
 
 const LOOKBOOK: LookbookItem[] = [
@@ -136,7 +110,6 @@ const LOOKBOOK: LookbookItem[] = [
     title: "High Skin Fade",
     category: "skin-fades",
     imageUrl: "/images/sample/low-drop-fade.jpg",
-    barberId: "kwame-mensah",
   },
   {
     id: "oak-suite",
@@ -149,14 +122,12 @@ const LOOKBOOK: LookbookItem[] = [
     title: "Sculpted Tapered Afro",
     category: "tapered-afro",
     imageUrl: "/images/sample/crown-taper.jpg",
-    barberId: "zuri-diallo",
   },
   {
     id: "razor-beard-sculpt",
     title: "Razor Beard Sculpt",
     category: "beard-sculpt",
     imageUrl: "/images/sample/beard-sculpt.jpg",
-    barberId: "malik-okafor",
   },
   {
     id: "cedar-linen",
@@ -169,34 +140,6 @@ const LOOKBOOK: LookbookItem[] = [
     title: "360 Wave Temple Taper",
     category: "skin-fades",
     imageUrl: "/images/sample/wave-taper.jpg",
-    barberId: "kwame-mensah",
-  },
-];
-
-const TESTIMONIALS: Testimonial[] = [
-  {
-    id: "devon-brooks",
-    quote:
-      "The calmest hour of my week. Kwame’s fade geometry holds its shape effortlessly even three weeks out.",
-    author: "Devon Brooks",
-    role: "Architectural Director",
-    rating: 5,
-  },
-  {
-    id: "tunde-adeyemi",
-    quote:
-      "Zero rush, zero noise. The eucalyptus hot towel and Malik’s razor line-up feel like a ritual made for me.",
-    author: "Tunde Adeyemi",
-    role: "Creative Partner",
-    rating: 5,
-  },
-  {
-    id: "andre-laurent",
-    quote:
-      "Zuri understands natural coil texture better than anyone I have visited. Worth every minute.",
-    author: "Andre Laurent",
-    role: "Industrial Designer",
-    rating: 5,
   },
 ];
 
@@ -214,8 +157,4 @@ export async function getBarbers(): Promise<Barber[]> {
 
 export async function getLookbook(): Promise<LookbookItem[]> {
   return LOOKBOOK;
-}
-
-export async function getTestimonials(): Promise<Testimonial[]> {
-  return TESTIMONIALS;
 }

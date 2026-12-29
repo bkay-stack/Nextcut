@@ -1,8 +1,8 @@
 "use client";
 
 import { createContext, use, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import { BarberPhoto } from "@/components/barbers/barber-photo";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Dialog,
@@ -112,12 +112,10 @@ export function ReservationCard({ shopName }: { shopName: string }) {
 
           <div className="flex flex-col gap-4 border-t border-outline-variant pt-4 sm:flex-row sm:items-center sm:justify-between md:pt-5">
             <div className="flex items-center gap-3 md:gap-4">
-              <Image
-                src={appointment.barber.imageUrl}
-                alt=""
-                width={96}
-                height={96}
-                className="size-10 rounded-full border border-outline-variant object-cover object-top md:size-12"
+              <BarberPhoto
+                barber={appointment.barber}
+                sizes="48px"
+                className="size-10 rounded-full border border-outline-variant md:size-12"
               />
               <div>
                 <p className="type-title-md">{appointment.barber.name}</p>

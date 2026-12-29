@@ -69,12 +69,8 @@ export type Barber = {
   id: string;
   name: string;
   title: string;
-  specialty: string;
-  bio: string;
-  yearsExperience: number;
-  /** Average from 0 to 5. */
-  rating: number;
-  imageUrl: string;
+  /** Missing until there is a photo of them. */
+  imageUrl?: string;
 };
 
 export type LookbookCategory = (typeof LOOKBOOK_CATEGORIES)[number]["id"];
@@ -86,15 +82,6 @@ export type LookbookItem = {
   imageUrl: string;
   /** Missing for photos of the space rather than a cut. */
   barberId?: Barber["id"];
-};
-
-export type Testimonial = {
-  id: string;
-  quote: string;
-  author: string;
-  role: string;
-  /** Whole stars from 1 to 5. */
-  rating: number;
 };
 
 export type ClientDetails = {

@@ -14,9 +14,10 @@ const START_TIMES: TimeOfDay[] = [
 
 /** Sample bookings, the same every day, until real ones come from a database. */
 const TAKEN: Record<Barber["id"], TimeOfDay[]> = {
-  "kwame-mensah": ["13:15"],
-  "malik-okafor": ["09:30", "16:30"],
-  "zuri-diallo": ["11:00", "18:00"],
+  kevin: ["13:15"],
+  evans: ["09:30", "16:30"],
+  tony: ["11:00", "18:00"],
+  dubi: ["14:45"],
 };
 
 type Slot = { time: TimeOfDay; barberId: Barber["id"] };

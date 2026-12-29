@@ -49,8 +49,3 @@ export function formatTime(time: TimeOfDay): string {
 export function formatHours({ open }: OpeningHours): string {
   return open ? `${formatTime(open.from)} – ${formatTime(open.to)}` : "Closed";
 }
-
-/** "Kwame Mensah" becomes "Kwame". */
-export function firstName(name: string): string {
-  return name.split(" ")[0];
-}

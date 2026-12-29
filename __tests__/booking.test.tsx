@@ -52,8 +52,8 @@ test("a visitor books without an account and sees the confirmation", async () =>
 
   render(<ConfirmationPass shop={shop} />);
   screen.getByRole("heading", { name: "Your Chair Is Reserved" });
-  // Kwame is taken at 1:15 PM, so the next free barber gets it
-  screen.getByRole("heading", { name: "Malik Okafor" });
+  // Kevin is taken at 1:15 PM, so the next free barber gets it
+  screen.getByRole("heading", { name: "Evans" });
   expect(sessionStorage.getItem("nextcut:last-booking")).not.toContain("Ada");
 });
 

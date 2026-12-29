@@ -35,7 +35,7 @@ test("changing the barber or date clears the chosen time", () => {
   act(() => result.current.selectDate("2027-01-07"));
   act(() => result.current.selectTime("11:00"));
 
-  act(() => result.current.selectBarber("kwame-mensah"));
+  act(() => result.current.selectBarber("kevin"));
   expect(result.current.draft.time).toBeNull();
 
   act(() => result.current.selectTime("11:00"));
@@ -46,7 +46,7 @@ test("changing the barber or date clears the chosen time", () => {
 test("a booking is complete once every step is filled in", () => {
   const { result } = renderHook(() => useBookingDraft());
   act(() => result.current.selectService(HAIRCUT));
-  act(() => result.current.selectBarber("kwame-mensah"));
+  act(() => result.current.selectBarber("kevin"));
   act(() => result.current.selectDate("2027-01-07"));
   act(() => result.current.selectTime("11:00"));
   act(() => result.current.updateDetails({ fullName: "Marcus", phone: " " }));

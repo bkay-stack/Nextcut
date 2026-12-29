@@ -22,10 +22,10 @@ test("the hero form sends only the service and barber to booking", async () => {
   expect(form.getAttribute("action")).toBe("/booking");
 
   await userEvent.selectOptions(screen.getByLabelText("Service"), "beard");
-  await userEvent.selectOptions(screen.getByLabelText("Barber"), "zuri-diallo");
+  await userEvent.selectOptions(screen.getByLabelText("Barber"), "tony");
   expect([...new FormData(form)]).toEqual([
     ["service", "beard"],
-    ["barber", "zuri-diallo"],
+    ["barber", "tony"],
   ]);
 });
 
