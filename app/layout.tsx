@@ -20,6 +20,8 @@ export const metadata: Metadata = {
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
+  // Keeps search engines out until launch. Remove this to be listed.
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
