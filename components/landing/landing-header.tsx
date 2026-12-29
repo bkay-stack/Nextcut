@@ -10,7 +10,7 @@ const SIGN_IN = { label: "Sign In", href: ROUTES.signIn };
 /** Sits on top of the hero photo. */
 export function LandingHeader() {
   return (
-    <header className="absolute inset-x-0 top-0 z-40 text-white [--focus:white]">
+    <header className="absolute inset-x-0 top-0 z-40 text-paper [--focus:var(--color-paper)]">
       <div className="mx-auto flex h-18 max-w-page items-center justify-between gap-4 px-5 md:h-24 md:px-12">
         <Link href={ROUTES.home} className="type-poster-sm md:text-[32px]">
           {SITE.name}
@@ -18,14 +18,14 @@ export function LandingHeader() {
 
         <nav
           aria-label="Main"
-          className="hidden rounded-sm border border-white/70 bg-ink/30 p-0.5 lg:flex"
+          className="hidden rounded-sm border border-paper/60 bg-ink/30 p-0.5 lg:flex"
         >
           {MAIN_NAV.map(({ label, href }) => (
             <Link
               key={href}
               href={href}
               aria-current={href === ROUTES.home ? "page" : undefined}
-              className="rounded-xs px-5 py-2 text-sm transition-colors hover:bg-white/15 aria-[current=page]:bg-white aria-[current=page]:text-ink"
+              className="rounded-xs px-5 py-2 text-sm transition-colors hover:bg-paper/15 aria-[current=page]:bg-paper aria-[current=page]:text-ink"
             >
               {label}
             </Link>
@@ -42,15 +42,15 @@ export function LandingHeader() {
           <Link
             href={ROUTES.booking}
             className={cn(
-              buttonVariants({ size: "block" }),
-              "bg-white text-ink hover:bg-paper max-md:h-10 max-md:px-4"
+              buttonVariants({ variant: "brand", size: "block" }),
+              "max-md:h-10 max-md:px-4"
             )}
           >
             Book now
           </Link>
           <MobileMenu
             nav={[...MAIN_NAV, SIGN_IN]}
-            buttonClassName="rounded-sm border-white/70 bg-ink/30"
+            buttonClassName="rounded-sm border-paper/60 bg-ink/30"
           />
         </div>
       </div>

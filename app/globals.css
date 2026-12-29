@@ -173,8 +173,9 @@
   --font-heading: var(--font-poster);
   --color-primary-text: var(--color-brand);
   --color-surface-container-low: var(--color-ink);
-  --color-surface-container-high: rgb(255 255 255 / 0.15);
-  --color-outline-variant: rgb(255 255 255 / 0.3);
+  --color-surface-container-high: color-mix(in srgb, var(--color-paper) 15%, transparent);
+  --color-on-surface: var(--color-paper);
+  --color-outline-variant: color-mix(in srgb, var(--color-paper) 30%, transparent);
   --focus: var(--color-ink);
 
   font-family: var(--font-sans);
