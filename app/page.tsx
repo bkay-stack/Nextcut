@@ -1,10 +1,22 @@
-import { SITE } from "@/constants/site";
+import { Hero } from "@/components/landing/hero";
+import { MobileMenu } from "@/components/landing/mobile-menu";
+import { SiteHeader } from "@/components/site-header";
+import { LANDING_NAV, ROUTES } from "@/constants/routes";
+import { getLanding } from "@/lib/data/landing";
 
-export default function Home() {
+export default async function Home() {
+  const { rating, nextSlot } = await getLanding();
+
   return (
-    <main>
-      <h1>{SITE.name}</h1>
-      <p>{SITE.description}</p>
-    </main>
+    <>
+      <SiteHeader
+        nav={LANDING_NAV}
+        currentHref={ROUTES.home}
+        menu={<MobileMenu nav={LANDING_NAV} currentHref={ROUTES.home} />}
+      />
+      <main className="flex-1">
+        <Hero rating={rating} nextSlot={nextSlot} />
+      </main>
+    </>
   );
 }
