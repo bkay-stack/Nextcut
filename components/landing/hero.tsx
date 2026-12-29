@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,7 +8,14 @@ import { cn } from "@/lib/utils";
 
 const ACTION = "h-12 w-full text-sm tracking-[0.1px] md:w-auto md:px-7";
 
-export function Hero({ rating, nextSlot }: { rating: number; nextSlot: string }) {
+export function Hero({
+  rating,
+  children,
+}: {
+  rating: number;
+  /** Shown after the rating. */
+  children?: ReactNode;
+}) {
   return (
     <section
       aria-labelledby="hero-heading"
@@ -63,7 +71,9 @@ export function Hero({ rating, nextSlot }: { rating: number; nextSlot: string })
             aria-hidden="true"
             className="size-4 fill-current text-primary-text"
           />
-          {rating.toFixed(1)} Rating • {nextSlot}
+          <span>
+            {rating.toFixed(1)} Rating{children}
+          </span>
         </p>
       </div>
     </section>

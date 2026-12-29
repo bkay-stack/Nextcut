@@ -65,6 +65,11 @@ function reducer(draft: BookingDraft, action: Action): BookingDraft {
   }
 }
 
+/** Loose on purpose: any country's number, with at least seven digits. */
+export function isPhoneNumber(phone: string): boolean {
+  return phone.replace(/\D/g, "").length >= 7;
+}
+
 function getTotal({ service, addOnIds }: BookingDraft): Cents {
   if (!service) return 0;
   return service.addOns
@@ -84,7 +89,8 @@ export function useBookingDraft(initial?: Partial<BookingDraft>) {
     barber: draft.barber !== null,
     schedule: draft.date !== null && draft.time !== null,
     details:
-      draft.details.fullName.trim() !== "" && draft.details.phone.trim() !== "",
+      draft.details.fullName.trim() !== "" &&
+      isPhoneNumber(draft.details.phone),
   };
 
   return {

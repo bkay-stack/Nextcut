@@ -1,10 +1,12 @@
 import { expect, test } from "vitest";
 
-import { formatDate, formatMoney, formatTime } from "@/lib/format";
+import { formatDate, formatMoney, formatPrice, formatTime } from "@/lib/format";
 
 test("money is shown in dollars from whole cents", () => {
   expect(formatMoney(9500)).toBe("$95.00");
   expect(formatMoney(6550)).toBe("$65.50");
+  expect(formatPrice(6500)).toBe("$65");
+  expect(formatPrice(6550)).toBe("$65.50");
 });
 
 test("dates keep the shop's calendar day", () => {

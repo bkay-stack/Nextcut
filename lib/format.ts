@@ -1,5 +1,5 @@
 import { SITE } from "@/constants/site";
-import type { Cents, ISODate, TimeOfDay } from "@/types";
+import type { Cents, ISODate, OpeningHours, TimeOfDay } from "@/types";
 
 const money = new Intl.NumberFormat(SITE.locale, {
   style: "currency",
@@ -21,6 +21,11 @@ export function formatMoney(cents: Cents): string {
   return money.format(cents / 100);
 }
 
+/** 6500 becomes "$65", and 6550 stays "$65.50". */
+export function formatPrice(cents: Cents): string {
+  return formatMoney(cents).replace(/\.00$/, "");
+}
+
 export function formatDate(
   date: ISODate,
   style: keyof typeof DATE_FORMATS
@@ -38,4 +43,14 @@ export function formatTime(time: TimeOfDay): string {
     minute: "2-digit",
     timeZone: "UTC",
   }).format(new Date(`1970-01-01T${time}Z`));
+}
+
+/** "9:00 AM – 8:00 PM", or "Closed". */
+export function formatHours({ open }: OpeningHours): string {
+  return open ? `${formatTime(open.from)} – ${formatTime(open.to)}` : "Closed";
+}
+
+/** "Kwame Mensah" becomes "Kwame". */
+export function firstName(name: string): string {
+  return name.split(" ")[0];
 }

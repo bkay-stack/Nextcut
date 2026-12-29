@@ -3,16 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import type { NavItem } from "@/types";
 
-export function MobileMenu({
-  nav,
-  currentHref,
-}: {
-  nav: readonly NavItem[];
-  currentHref: string;
-}) {
+export function MobileMenu({ nav }: { nav: readonly NavItem[] }) {
+  const currentHref = usePathname();
   const [open, setOpen] = useState(false);
   const container = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);

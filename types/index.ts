@@ -31,12 +31,39 @@ export type ServiceAddOn = {
 export type Service = {
   id: string;
   name: string;
+  /** One line for menus. */
+  summary: string;
   description: string;
   category: ServiceCategory;
   price: Cents;
   durationMinutes: number;
   addOns: ServiceAddOn[];
+  /** What comes free with the service, if anything. */
+  included?: string;
 };
+
+export type OpeningHours = {
+  label: string;
+  /** Days of the week, where 0 is Sunday. */
+  days: readonly number[];
+  /** Missing when the shop is closed on those days. */
+  open?: { from: TimeOfDay; to: TimeOfDay };
+};
+
+export type Shop = {
+  name: string;
+  street: string;
+  city: string;
+  phone: string;
+  /** IANA name, such as "America/New_York". */
+  timeZone: string;
+  /** Average from 0 to 5. */
+  rating: number;
+  hours: readonly OpeningHours[];
+};
+
+/** A date and time in the shop's time zone. */
+export type ShopTime = { date: ISODate; time: TimeOfDay };
 
 export type Barber = {
   id: string;
@@ -129,6 +156,16 @@ export type AppointmentSummary = Pick<
   serviceName: string;
   barber: Pick<Barber, "name" | "title" | "imageUrl">;
   chair: string;
+};
+
+/** What the confirmation page shows. Leaves out the client's contact details. */
+export type BookingReceipt = Pick<
+  Appointment,
+  "reference" | "date" | "time" | "durationMinutes" | "total"
+> & {
+  serviceName: string;
+  addOnNames: string[];
+  barber: Pick<Barber, "name" | "title" | "imageUrl">;
 };
 
 export type Dashboard = {

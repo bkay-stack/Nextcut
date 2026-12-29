@@ -7,6 +7,7 @@ import type { Service } from "@/types";
 const HAIRCUT: Service = {
   id: "haircut",
   name: "Signature Haircut",
+  summary: "",
   description: "",
   category: "haircuts",
   price: 6500,
