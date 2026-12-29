@@ -27,8 +27,6 @@ export function Hero({
           sizes="(min-width: 64rem) 75vw, 100vw"
           className="object-cover object-[42%_0%] lg:object-[50%_27%]"
         />
-        {/* Warms the cool grey photo to suit the palette */}
-        <div className="absolute inset-0 bg-brand opacity-35 mix-blend-color" />
         <div className="absolute inset-0 bg-ink/25" />
         <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/30 via-50% to-ink/75 lg:to-ink/40" />
         <div className="absolute inset-y-0 left-0 w-1/2 bg-linear-to-r from-ink to-transparent max-lg:hidden" />

@@ -37,13 +37,13 @@
   --color-on-dark-surface-variant: #e5e5e5;
 
   /*
-   * Landing page palette, "Warm Classic". To try another palette, change these
+   * Landing page palette, "Midnight and Brass". To try another palette, change these
    * four values: everything on the landing page is drawn from them and white.
    */
-  --color-ink: #0b0b0c;
-  --color-band: #4a403c;
-  --color-paper: #e8dfcb;
-  --color-brand: #f2ae66;
+  --color-ink: #0e1420;
+  --color-band: #1f2a3c;
+  --color-paper: #e9ecf1;
+  --color-brand: #c99a4b;
 
   /* Lines and status */
   --color-outline: #8a919e;
