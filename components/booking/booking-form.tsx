@@ -102,6 +102,8 @@ export function BookingForm({
 
   return (
     <form
+      // Keeps the client's details out of the URL if sent before the page is ready
+      method="post"
       noValidate
       onSubmit={handleSubmit}
       className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12"

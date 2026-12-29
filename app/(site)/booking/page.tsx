@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { BookingForm } from "@/components/booking/booking-form";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getOpenDays, toShopTime } from "@/lib/availability";
@@ -30,6 +31,8 @@ export default function BookingPage({ searchParams }: PageProps<"/booking">) {
 async function BookingLoader({
   searchParams,
 }: Pick<PageProps<"/booking">, "searchParams">) {
+  // Open times depend on the time of the visit, not of the build
+  await connection();
   const query = await searchParams;
   const [shop, services, barbers] = await Promise.all([
     getShop(),

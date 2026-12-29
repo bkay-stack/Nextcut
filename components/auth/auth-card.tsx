@@ -68,7 +68,7 @@ export function AuthCard({ barbers }: { barbers: Barber[] }) {
         ))}
       </div>
 
-      <form key={mode} className="space-y-5">
+      <form key={mode} method="post" className="space-y-5">
         {!isSignIn && (
           <Field id="name" label="Full Name" autoComplete="name" required />
         )}
