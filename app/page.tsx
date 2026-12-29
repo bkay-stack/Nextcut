@@ -1,8 +1,10 @@
+import { SITE } from "@/constants/site";
+
 export default function Home() {
   return (
     <main>
-      <h1>Nextcut</h1>
-      <p>Online booking for barbers, salons, and tailors.</p>
+      <h1>{SITE.name}</h1>
+      <p>{SITE.description}</p>
     </main>
   );
 }
