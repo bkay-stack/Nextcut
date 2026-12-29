@@ -10,7 +10,7 @@
  */
 @theme static {
   /*
-   * Palette, "Midnight and Brass". To try another palette, change these four
+   * Palette: white with midnight navy, and brass for small accents. To try another palette, change these four
    * values: every other colour on the site is mixed from them.
    */
   --color-ink: #0e1420;
@@ -18,28 +18,25 @@
   --color-paper: #e9ecf1;
   --color-brand: #c99a4b;
 
-  /*
-   * Colours by role. These are the navy pages; the .light block below has the
-   * values for white areas.
-   */
-  --color-primary-hover: color-mix(in oklab, var(--color-brand), white 25%);
-  --color-on-primary: var(--color-ink);
-  --color-primary-text: var(--color-brand);
-  --color-primary-container: color-mix(in srgb, var(--color-brand) 20%, var(--color-ink));
-  --color-on-primary-container: color-mix(in srgb, var(--color-brand) 50%, white);
+  /* Colours by role */
+  --color-primary-hover: var(--color-band);
+  --color-on-primary: #ffffff;
+  --color-primary-text: color-mix(in srgb, var(--color-brand) 60%, var(--color-ink));
+  --color-primary-container: color-mix(in srgb, var(--color-brand) 20%, white);
+  --color-on-primary-container: color-mix(in srgb, var(--color-brand) 35%, var(--color-ink));
 
   /* The page, bands and fields, then cards */
-  --color-surface: var(--color-ink);
-  --color-surface-dim: color-mix(in srgb, var(--color-band) 45%, var(--color-ink));
-  --color-surface-container-low: var(--color-band);
-  --color-surface-container: color-mix(in srgb, var(--color-paper) 8%, var(--color-band));
-  --color-surface-container-high: color-mix(in srgb, var(--color-paper) 15%, var(--color-band));
-  --color-on-surface: var(--color-paper);
-  --color-on-surface-variant: color-mix(in srgb, var(--color-paper) 80%, var(--color-ink));
+  --color-surface: #ffffff;
+  --color-surface-dim: color-mix(in srgb, var(--color-paper) 50%, white);
+  --color-surface-container-low: #ffffff;
+  --color-surface-container: var(--color-paper);
+  --color-surface-container-high: color-mix(in srgb, var(--color-ink) 8%, var(--color-paper));
+  --color-on-surface: var(--color-ink);
+  --color-on-surface-variant: color-mix(in srgb, var(--color-ink) 75%, white);
 
   /* Lines and status */
-  --color-outline: color-mix(in srgb, var(--color-paper) 60%, var(--color-ink));
-  --color-outline-variant: color-mix(in srgb, var(--color-paper) 22%, var(--color-ink));
+  --color-outline: color-mix(in srgb, var(--color-ink) 60%, white);
+  --color-outline-variant: color-mix(in srgb, var(--color-ink) 16%, white);
   --color-error: #ba1a1a;
   --color-on-error: #ffffff;
 
@@ -116,39 +113,9 @@
 }
 
 :root {
-  color-scheme: dark;
-  --primary: var(--color-brand);
-  /* Used as text, where the error fill is too dim to read on navy */
-  --destructive: #ffb4ab;
-}
-
-/* White areas: put `light` on the element, and everything inside it follows */
-.light {
   color-scheme: light;
-  color: var(--color-on-surface);
-
-  --color-primary-hover: var(--color-band);
-  --color-on-primary: #ffffff;
-  --color-primary-text: color-mix(in srgb, var(--color-brand) 60%, var(--color-ink));
-  --color-primary-container: color-mix(in srgb, var(--color-brand) 20%, white);
-  --color-on-primary-container: color-mix(in srgb, var(--color-brand) 35%, var(--color-ink));
-  --color-surface: #ffffff;
-  --color-surface-dim: color-mix(in srgb, var(--color-paper) 50%, white);
-  --color-surface-container-low: #ffffff;
-  --color-surface-container: var(--color-paper);
-  --color-surface-container-high: color-mix(in srgb, var(--color-ink) 8%, var(--color-paper));
-  --color-on-surface: var(--color-ink);
-  --color-on-surface-variant: color-mix(in srgb, var(--color-ink) 75%, white);
-  --color-outline: color-mix(in srgb, var(--color-ink) 60%, white);
-  --color-outline-variant: color-mix(in srgb, var(--color-ink) 16%, white);
-
   --primary: var(--color-ink);
   --destructive: var(--color-error);
-}
-
-/* Listed for both so that each reads the role colours of its own area */
-:root,
-.light {
   --background: var(--color-surface);
   --foreground: var(--color-on-surface);
   --card: var(--color-surface-container-low);

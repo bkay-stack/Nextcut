@@ -13,18 +13,8 @@ export const metadata: Metadata = { title: "Sign In" };
 export default async function SignInPage() {
   return (
     <div className="flex flex-1 flex-col lg:grid lg:min-h-dvh lg:grid-cols-2">
-      <div className="relative flex flex-col justify-between border-outline-variant max-lg:border-b lg:border-r lg:p-12">
-        <Image
-          src="/images/sample/atelier-interior.jpg"
-          alt=""
-          fill
-          loading="eager"
-          sizes="(min-width: 64rem) 90vw, 1px"
-          className="object-cover max-lg:hidden"
-        />
-        <div className="absolute inset-0 bg-linear-to-t from-ink/95 via-ink/75 to-ink/70 max-lg:hidden" />
-
-        <header className="relative flex h-16 items-center justify-between gap-4 px-5 md:px-12 lg:h-auto lg:px-0">
+      <div className="flex flex-col border-outline-variant max-lg:border-b lg:gap-8 lg:border-r lg:p-12">
+        <header className="flex h-16 items-center justify-between gap-4 px-5 md:px-12 lg:h-auto lg:px-0">
           <Logo />
           <Link
             href={ROUTES.home}
@@ -37,7 +27,19 @@ export default async function SignInPage() {
           </Link>
         </header>
 
-        <div className="relative max-w-lg space-y-4 max-lg:hidden">
+        <div className="relative min-h-64 flex-1 overflow-hidden rounded-md max-lg:hidden">
+          <Image
+            src="/images/sample/atelier-interior.jpg"
+            alt=""
+            fill
+            loading="eager"
+            // The photo is wide and the frame is tall, so ask for a larger file
+            sizes="(min-width: 64rem) 90vw, 1px"
+            className="object-cover"
+          />
+        </div>
+
+        <div className="max-w-lg space-y-4 max-lg:hidden">
           <p className="type-label-sm text-primary-text uppercase">
             Private Client Sanctuary
           </p>

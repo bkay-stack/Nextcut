@@ -7,12 +7,12 @@ export default async function Home() {
   const [services, barbers] = await Promise.all([getServices(), getBarbers()]);
 
   return (
-    <div className="light flex flex-1 flex-col bg-surface">
+    <>
       <PublicHeader />
       <main className="flex-1">
         <Hero services={services} barbers={barbers} />
         <ServicesSection services={services} />
       </main>
-    </div>
+    </>
   );
 }
