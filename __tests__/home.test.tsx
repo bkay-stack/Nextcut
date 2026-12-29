@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { expect, test } from "vitest";
 
 import { QuickBooking } from "@/components/landing/quick-booking";
+import { ServicesSection } from "@/components/landing/services-section";
 import { MobileMenu } from "@/components/site/mobile-menu";
 import { MAIN_NAV } from "@/constants/routes";
 import { getBarbers, getServices } from "@/lib/data/shop";
@@ -26,6 +27,15 @@ test("the hero form sends only the service and barber to booking", async () => {
     ["service", "beard"],
     ["barber", "zuri-diallo"],
   ]);
+});
+
+test("each service on the home page shows its price and opens booking", async () => {
+  render(<ServicesSection services={await getServices()} />);
+
+  expect(screen.getByText("$65")).toBeDefined();
+  expect(
+    screen.getByRole("link", { name: "Book Haircut" }).getAttribute("href")
+  ).toBe("/booking?service=haircut");
 });
 
 test("the mobile menu opens, and closes when a link is chosen", async () => {
