@@ -30,7 +30,7 @@ export function Hero({
       <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/35 to-ink/50" />
       <div className="absolute inset-0 -z-10 bg-linear-to-r from-ink/70 to-transparent to-60%" />
 
-      <div className="mx-auto grid min-h-[min(100svh,54rem)] max-w-page content-end gap-x-10 gap-y-8 px-5 pt-28 pb-10 md:px-12 md:pb-16 lg:min-h-200 lg:grid-cols-[20rem_1fr] lg:content-between lg:pt-40">
+      <div className="mx-auto grid min-h-svh max-w-page content-end gap-x-10 gap-y-8 px-5 pt-28 pb-10 md:px-12 md:pb-16 lg:min-h-[max(100svh,42rem)] lg:grid-cols-[20rem_1fr] lg:content-between lg:pt-40">
         <h1
           id="hero-heading"
           className="type-poster-lg lg:col-start-2 lg:row-start-2 lg:self-end lg:text-right lg:whitespace-nowrap"
