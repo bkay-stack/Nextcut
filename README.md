@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nextcut
 
-## Getting Started
+Online booking for barbershops. Clients pick a service, a barber and a time, and book without creating an account.
 
-First, run the development server:
+**[See the live preview](https://nextcut-xi.vercel.app)**
+
+![The Nextcut home page, with a quick booking form beside a photo of a barber at work](docs/screenshots/landing.jpg)
+
+> [!NOTE]
+> Nextcut is a preview. Bookings are not saved or sent to a shop yet, and the shop details are samples. See [Project status](#project-status).
+
+## Features
+
+- **Booking in four steps:** service and add-ons, barber, date and time, then contact details, with a running total. Clients can also choose whichever barber is free first.
+- **Open times that follow the rules:** only times that fit the shop's opening hours, the length of the service and the barber's other bookings are offered, in the shop's own time zone.
+- **Calendar file:** the confirmation page offers the appointment as a file for any calendar app.
+- **Services, barbers and lookbook pages:** service and lookbook choices carry over into the booking form.
+- **Customer dashboard:** next appointment, past visits, saved looks and grooming preferences, shown with sample data.
+- **Motion that can be turned off:** animations respect the visitor's reduced motion setting.
+
+![The booking page, with the list of services beside a receipt that shows the total](docs/screenshots/booking.jpg)
+
+## Getting started
+
+You need [Node.js](https://nodejs.org) 22, the version the automated checks use, and npm.
 
 ```bash
+git clone https://github.com/bkay-stack/Nextcut.git
+cd Nextcut
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000). There are no environment variables to set and no database to run.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Type-checks the app and builds it for production |
+| `npm start` | Serves the production build |
+| `npm run lint` | Runs ESLint |
+| `npm test` | Runs the tests once |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project status
 
-## Learn More
+| Area | Today | Still needed |
+| --- | --- | --- |
+| Booking | The full flow works in the browser. The last booking is kept in that tab only. | A database, and a way to notify the shop |
+| Open times | Worked out from the opening hours and a fixed list of sample bookings | Real appointments |
+| Accounts | The sign-in page is a design, with its buttons turned off | A sign-in service |
+| Dashboard | Shows one sample client and is open to anyone | Real client data, behind sign-in |
+| Shop details | The barbers' names are real. The address, phone number, prices, hours and rating are samples. | The shop's own details |
 
-To learn more about Next.js, take a look at the following resources:
+The booking, confirmation and sign-in pages say on screen that they are not connected yet, through the `PreviewNotice` component. Remove each notice when its feature becomes real.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Built with
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [Next.js 16](https://nextjs.org) (App Router) and [React 19](https://react.dev)
+- [TypeScript](https://www.typescriptlang.org)
+- [Tailwind CSS 4](https://tailwindcss.com) and [shadcn/ui](https://ui.shadcn.com) on [Base UI](https://base-ui.com)
+- [Vitest](https://vitest.dev) and [Testing Library](https://testing-library.com)
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+app/          Pages and layouts, plus the global styles and motion.css
+components/   Interface parts, grouped by feature; ui/ holds the shared basics
+constants/    Site name, routes, booking steps and categories
+hooks/        Booking form state and media queries
+lib/          Open times, prices, dates and calendar files
+lib/data/     Sample shop and dashboard data
+types/        Shared TypeScript types
+__tests__/    Tests
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Good places to start:
+
+- **Shop details, services and barbers:** [`lib/data/shop.ts`](lib/data/shop.ts). Pages read it through async functions such as `getServices()`, so a database can replace the samples there.
+- **Open times:** [`lib/availability.ts`](lib/availability.ts)
+- **Colors and type:** [`app/globals.css`](app/globals.css)
+- **Animations:** [`app/motion.css`](app/motion.css)
+
+## Automated checks
+
+[GitHub Actions](.github/workflows/ci.yml) runs these on every pull request, on every push to `main` and once a week:
+
+- lint, type check and production build
+- tests
+- a scan for dependencies with known high or critical vulnerabilities
+- a scan of the Git history for leaked secrets
+
+Run `npm run lint`, `npm test` and `npm run build` before you open a pull request.
+
+## Photo credits
+
+The home page photo is by [Ato Aikins on Unsplash](https://unsplash.com/photos/9ORXOd7g01s). The photos in `public/images/sample` are placeholders whose source is not recorded, so replace them before launch and do not reuse them.
