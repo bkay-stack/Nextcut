@@ -46,7 +46,7 @@ export function GroomingFormulaCard({ initial }: { initial: GroomingFormula }) {
   return (
     <section
       aria-labelledby="formula-heading"
-      className="glass space-y-4 rounded-md p-5 md:space-y-6 md:p-8"
+      className="panel space-y-4 rounded-md p-5 md:space-y-6 md:p-8"
     >
       <div className="flex items-center justify-between gap-4 border-b border-outline-variant pb-3 md:pb-4">
         <div>
@@ -102,10 +102,10 @@ export function GroomingFormulaCard({ initial }: { initial: GroomingFormula }) {
                 </fieldset>
               ))}
               <DialogFooter>
-                <DialogClose render={<Button variant="glass" size="pill" />}>
+                <DialogClose render={<Button variant="quiet" size="block" />}>
                   Discard
                 </DialogClose>
-                <Button type="submit" variant="cta" size="pill">
+                <Button type="submit" variant="brand" size="block">
                   Save Notes
                 </Button>
               </DialogFooter>

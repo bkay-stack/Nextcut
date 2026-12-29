@@ -2,32 +2,23 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { cn } from "@/lib/utils";
 import type { NavItem } from "@/types";
 
 export function NavLinks({ nav }: { nav: readonly NavItem[] }) {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
-      {nav.map(({ label, href }) => {
-        const isCurrent = href === pathname;
-        return (
+    <nav aria-label="Main" className="hidden rounded-sm border border-paper/60 bg-ink/30 p-0.5 lg:flex">
+      {nav.map(({ label, href }) => (
           <Link
             key={href}
             href={href}
-            aria-current={isCurrent ? "page" : undefined}
-            className={cn(
-              "type-label-lg border-b pb-0.5 transition-colors",
-              isCurrent
-                ? "border-primary text-primary-text"
-                : "border-transparent text-on-surface-variant hover:text-on-surface"
-            )}
+            aria-current={href === pathname ? "page" : undefined}
+            className="rounded-xs px-5 py-2 text-sm transition-colors hover:bg-paper/15 aria-[current=page]:bg-paper aria-[current=page]:text-ink"
           >
             {label}
           </Link>
-        );
-      })}
+      ))}
     </nav>
   );
 }

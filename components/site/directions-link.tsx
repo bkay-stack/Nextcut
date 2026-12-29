@@ -17,7 +17,7 @@ export function DirectionsLink({
       target="_blank"
       rel="noreferrer"
       className={cn(
-        buttonVariants({ variant: "glass", size: "pill" }),
+        buttonVariants({ variant: "quiet", size: "block" }),
         "h-12 text-sm",
         className
       )}

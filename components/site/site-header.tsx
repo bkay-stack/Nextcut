@@ -11,31 +11,40 @@ export function SiteHeader({
   nav,
   action,
   menu,
+  overlay = false,
 }: {
   nav: readonly NavItem[];
   /** Shown before the booking button. */
   action?: ReactNode;
   /** Navigation for screens too narrow for the links, shown last. */
   menu?: ReactNode;
+  /** Sits on top of the photo that opens the page. */
+  overlay?: boolean;
 }) {
   return (
-    <header className="glass sticky top-0 z-40 border-x-0! border-t-0!">
-      <div className="mx-auto flex h-16 max-w-page items-center justify-between gap-4 px-5 md:h-20 md:gap-8 md:px-12">
+    <header
+      className={cn(
+        "z-40",
+        overlay
+          ? "absolute inset-x-0 top-0"
+          : "sticky top-0 border-b border-outline-variant bg-ink/95 backdrop-blur-md"
+      )}
+    >
+      <div className="mx-auto flex h-18 max-w-page items-center justify-between gap-4 px-5 md:h-24 md:px-12">
         <Logo />
 
         <NavLinks nav={nav} />
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 md:gap-5">
           {action}
           <Link
             href={ROUTES.booking}
             className={cn(
-              buttonVariants({ variant: "cta", size: "pill" }),
-              "px-4 md:px-6 md:text-sm md:tracking-[0.1px]"
+              buttonVariants({ variant: "brand", size: "block" }),
+              "max-md:h-10 max-md:px-4"
             )}
           >
-            <span className="md:hidden">Book Now</span>
-            <span className="hidden md:inline">Book Appointment</span>
+            Book now
           </Link>
           {menu}
         </div>

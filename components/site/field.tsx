@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export const INPUT_CLASS =
-  "type-body-md w-full rounded border border-outline-variant bg-dark-surface px-4 py-3 text-on-surface outline-none placeholder:text-outline focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary aria-invalid:border-destructive max-md:text-base";
+  "type-body-md w-full rounded border border-paper/45 bg-dark-surface px-4 py-3 text-on-surface outline-none placeholder:text-outline focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary aria-invalid:border-destructive max-md:text-base";
 
 /** A labelled text input, with an optional error and control inside the input. */
 export function Field({

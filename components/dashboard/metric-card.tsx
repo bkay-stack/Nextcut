@@ -16,7 +16,7 @@ export function MetricCard({
   return (
     <div
       className={cn(
-        "glass flex flex-col gap-1 rounded-md p-4 md:justify-between md:gap-3 md:p-6",
+        "panel flex flex-col gap-1 rounded-md p-4 md:justify-between md:gap-3 md:p-6",
         className
       )}
     >

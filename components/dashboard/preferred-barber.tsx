@@ -14,7 +14,7 @@ export function PreferredBarber({
   return (
     <section
       aria-labelledby="barber-heading"
-      className="glass overflow-hidden rounded-md"
+      className="panel overflow-hidden rounded-md"
     >
       <div className="relative aspect-4/3">
         <Image
@@ -51,7 +51,7 @@ export function PreferredBarber({
         <Link
           href={ROUTES.booking}
           className={cn(
-            buttonVariants({ variant: "cta", size: "pill" }),
+            buttonVariants({ variant: "brand", size: "block" }),
             "w-full"
           )}
         >

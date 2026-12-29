@@ -245,7 +245,7 @@ export function BookingForm({
                 value={time}
                 checked={draft.time === time}
                 onChange={() => booking.selectTime(time)}
-                className="type-label-md rounded-full px-5 py-2.5 tabular-nums has-checked:bg-primary has-checked:bg-none has-checked:text-on-primary"
+                className="type-label-md rounded-sm px-5 py-2.5 tabular-nums has-checked:bg-primary has-checked:bg-none has-checked:text-on-primary"
               >
                 {formatTime(time)}
               </Option>

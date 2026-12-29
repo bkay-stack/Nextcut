@@ -47,7 +47,7 @@ export default async function DashboardPage() {
                   {shop.name} Member • Preferred Chair: {preferredBarber.name}
                 </p>
               </div>
-              <p className="glass type-label-md inline-flex items-center gap-2 rounded-full px-4 py-2">
+              <p className="panel type-label-md inline-flex items-center gap-2 rounded-full px-4 py-2">
                 <BadgeCheck
                   aria-hidden="true"
                   className="size-4 text-primary-text"
@@ -103,7 +103,7 @@ export default async function DashboardPage() {
         </UpcomingAppointmentProvider>
       </main>
 
-      <footer className="border-t border-outline-variant bg-dark-surface-variant py-10">
+      <footer className="border-t border-outline-variant bg-dark-surface py-10">
         <div className="mx-auto flex max-w-page flex-col gap-2 px-5 md:flex-row md:items-center md:justify-between md:px-12">
           <p className="font-heading text-lg font-semibold">{SITE.name}</p>
           <p className="type-body-sm text-on-surface-variant">{shop.address}</p>

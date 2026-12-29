@@ -9,47 +9,34 @@
  * p-gutter-md, rounded-md, ease-atelier, duration-surface-enter, max-w-page.
  */
 @theme static {
-  /* Palette */
-  --color-obsidian-black: #000000;
-  --color-ice-periwinkle: #e0e7f5;
-  --color-amber-marigold: #fdb849;
-  --color-platinum-mist: #e5e5e5;
-  --color-pure-white: #ffffff;
-
-  /* Accent */
-  --color-primary-hover: #e09f31;
-  --color-on-primary: #000000;
-  --color-primary-text: #fdb849;
-  --color-primary-container: #442b00;
-  --color-on-primary-container: #ffddb1;
-  --color-on-secondary: #000000;
-
-  /* Surfaces */
-  --color-surface: #000000;
-  --color-surface-container-low: #151c26;
-  --color-surface-container: #1a1c1c;
-  --color-surface-container-high: #2a313b;
-  --color-on-surface: #ffffff;
-  --color-on-surface-variant: #e0e7f5;
-  --color-dark-surface: #151c26;
-  --color-on-dark-surface: #ffffff;
-  --color-dark-surface-variant: #0d1017;
-  --color-on-dark-surface-variant: #e5e5e5;
-
   /*
-   * Landing page palette, "Midnight and Brass". To try another palette, change these
-   * four values: everything on the landing page is drawn from them and white.
+   * Palette, "Midnight and Brass". To try another palette, change these four
+   * values: every other colour on the site is mixed from them.
    */
   --color-ink: #0e1420;
   --color-band: #1f2a3c;
   --color-paper: #e9ecf1;
   --color-brand: #c99a4b;
 
+  /* Accent */
+  --color-primary-hover: color-mix(in oklab, var(--color-brand), white 25%);
+  --color-on-primary: var(--color-ink);
+  --color-primary-text: var(--color-brand);
+  --color-primary-container: color-mix(in srgb, var(--color-brand) 20%, var(--color-ink));
+  --color-on-primary-container: color-mix(in srgb, var(--color-brand) 50%, white);
+
+  /* Surfaces: the page, bands and fields a step up, then cards */
+  --color-surface: var(--color-ink);
+  --color-dark-surface: color-mix(in srgb, var(--color-band) 45%, var(--color-ink));
+  --color-surface-container-low: var(--color-band);
+  --color-surface-container: color-mix(in srgb, var(--color-paper) 8%, var(--color-band));
+  --color-surface-container-high: color-mix(in srgb, var(--color-paper) 15%, var(--color-band));
+  --color-on-surface: var(--color-paper);
+  --color-on-surface-variant: color-mix(in srgb, var(--color-paper) 80%, var(--color-ink));
+
   /* Lines and status */
-  --color-outline: #8a919e;
-  --color-outline-variant: #404752;
-  --color-success: #2a313b;
-  --color-on-success: #ffffff;
+  --color-outline: color-mix(in srgb, var(--color-paper) 60%, var(--color-ink));
+  --color-outline-variant: color-mix(in srgb, var(--color-paper) 22%, var(--color-ink));
   --color-error: #ba1a1a;
   --color-on-error: #ffffff;
 
@@ -89,9 +76,8 @@
 
 /* Fonts and the semantic colour names used by the shadcn/ui components */
 @theme inline {
-  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-cormorant-garamond), ui-serif, Georgia, serif;
-  --font-poster: var(--font-bebas-neue), Impact, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-bebas-neue), Impact, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -139,54 +125,33 @@
   --card-foreground: var(--color-on-surface);
   --popover: var(--color-surface-container-low);
   --popover-foreground: var(--color-on-surface);
-  --primary: var(--color-amber-marigold);
+  --primary: var(--color-brand);
   --primary-foreground: var(--color-on-primary);
-  --secondary: var(--color-ice-periwinkle);
-  --secondary-foreground: var(--color-on-secondary);
+  --secondary: var(--color-paper);
+  --secondary-foreground: var(--color-ink);
   --muted: var(--color-surface-container-low);
   --muted-foreground: var(--color-on-surface-variant);
   --accent: var(--color-surface-container-high);
   --accent-foreground: var(--color-on-surface);
-  /* Used as text on dark surfaces, where the #ba1a1a error fill is too dim to read */
+  /* Used as text on dark surfaces, where the error fill is too dim to read */
   --destructive: #ffb4ab;
   --border: var(--color-outline-variant);
   --input: var(--color-outline-variant);
-  --ring: var(--color-amber-marigold);
-  --chart-1: var(--color-amber-marigold);
-  --chart-2: var(--color-ice-periwinkle);
+  /* Light gray shows around brass buttons as well as on the navy */
+  --ring: var(--color-paper);
+  --chart-1: var(--color-brand);
+  --chart-2: var(--color-paper);
   --chart-3: var(--color-outline);
   --chart-4: var(--color-on-primary-container);
   --chart-5: var(--color-outline-variant);
-  --sidebar: var(--color-dark-surface-variant);
+  --sidebar: var(--color-dark-surface);
   --sidebar-foreground: var(--color-on-surface);
-  --sidebar-primary: var(--color-amber-marigold);
+  --sidebar-primary: var(--color-brand);
   --sidebar-primary-foreground: var(--color-on-primary);
   --sidebar-accent: var(--color-surface-container-high);
   --sidebar-accent-foreground: var(--color-on-surface);
   --sidebar-border: var(--color-outline-variant);
-  --sidebar-ring: var(--color-amber-marigold);
-}
-
-/* The landing page's fonts and colours, for the shared components used on it too */
-.landing {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-poster);
-  --color-primary-text: var(--color-brand);
-  --color-surface-container-low: var(--color-ink);
-  --color-surface-container-high: color-mix(in srgb, var(--color-paper) 15%, transparent);
-  --color-on-surface: var(--color-paper);
-  --color-outline-variant: color-mix(in srgb, var(--color-paper) 30%, transparent);
-  --focus: var(--color-ink);
-
-  font-family: var(--font-sans);
-  /* Bebas Neue has one weight, so stop the browser from drawing a fake bold */
-  font-synthesis: none;
-
-  /* A ring in the text colour of the section shows on every band */
-  :focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 3px;
-  }
+  --sidebar-ring: var(--color-brand);
 }
 
 @layer base {
@@ -195,9 +160,15 @@
   }
   html {
     @apply font-sans;
+    /* Bebas Neue has one weight, so stop the browser from drawing a fake bold */
+    font-synthesis: none;
   }
   body {
     @apply bg-background text-foreground;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -220,31 +191,31 @@
  */
 @utility type-display-lg {
   font-family: var(--font-heading);
-  font-size: 40px;
-  line-height: 44px;
-  font-weight: 500;
-  letter-spacing: -0.5px;
+  font-size: 52px;
+  line-height: 52px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
   @variant md {
-    font-size: 64px;
-    line-height: 68px;
-    letter-spacing: -1px;
+    font-size: 80px;
+    line-height: 76px;
   }
 }
 @utility type-display-md {
   font-family: var(--font-heading);
-  font-size: 32px;
-  line-height: 38px;
-  font-weight: 500;
-  letter-spacing: -0.25px;
+  font-size: 40px;
+  line-height: 42px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
   @variant md {
-    font-size: 48px;
-    line-height: 54px;
-    letter-spacing: -0.75px;
+    font-size: 60px;
+    line-height: 58px;
   }
 }
-/* Condensed capitals for the landing page */
+/* The largest headline and the wordmark */
 @utility type-poster-lg {
-  font-family: var(--font-poster);
+  font-family: var(--font-heading);
   font-size: clamp(52px, 6.4vw, 96px);
   line-height: 0.92;
   font-weight: 400;
@@ -252,7 +223,7 @@
   text-transform: uppercase;
 }
 @utility type-poster-sm {
-  font-family: var(--font-poster);
+  font-family: var(--font-heading);
   font-size: 26px;
   line-height: 1.1;
   font-weight: 400;
@@ -261,29 +232,31 @@
 }
 @utility type-headline-lg {
   font-family: var(--font-heading);
-  font-size: 28px;
+  font-size: 32px;
   line-height: 34px;
-  font-weight: 600;
-  letter-spacing: -0.25px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
   @variant md {
-    font-size: 36px;
-    line-height: 42px;
-    letter-spacing: -0.5px;
+    font-size: 44px;
+    line-height: 46px;
   }
 }
 @utility type-headline-md {
   font-family: var(--font-heading);
-  font-size: 28px;
-  line-height: 34px;
-  font-weight: 600;
-  letter-spacing: -0.25px;
+  font-size: 30px;
+  line-height: 32px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
 }
 @utility type-headline-sm {
   font-family: var(--font-heading);
-  font-size: 22px;
+  font-size: 24px;
   line-height: 28px;
-  font-weight: 600;
-  letter-spacing: 0;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
 }
 @utility type-title-lg {
   font-family: var(--font-sans);
@@ -342,24 +315,12 @@
   letter-spacing: 1.2px;
 }
 
-/* Glass surfaces, with the values used in the kit's screens */
-@utility glass {
-  background: linear-gradient(135deg, rgb(21 28 38 / 0.68) 0%, rgb(0 0 0 / 0.56) 100%);
-  backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid rgb(224 231 245 / 0.18);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.22),
-    inset 0 -1px 0 rgb(229 229 229 / 0.1);
+/* Cards */
+@utility panel {
+  background: var(--color-surface-container-low);
+  border: 1px solid transparent;
 }
-@utility glass-amber {
-  background: linear-gradient(135deg, rgb(253 184 73 / 0.14) 0%, rgb(21 28 38 / 0.56) 100%);
-  backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid rgb(253 184 73 / 0.28);
-  box-shadow: inset 0 1px 0 rgb(224 231 245 / 0.18);
-}
-@utility glass-dark {
-  background: linear-gradient(135deg, rgb(0 0 0 / 0.78) 0%, rgb(21 28 38 / 0.58) 100%);
-  backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid rgb(224 231 245 / 0.14);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+@utility panel-accent {
+  background: var(--color-surface-container-low);
+  border: 1px solid color-mix(in srgb, var(--color-brand) 60%, transparent);
 }

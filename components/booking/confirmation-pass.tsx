@@ -37,7 +37,7 @@ export function ConfirmationPass({ shop }: { shop: Shop }) {
         </p>
         <Link
           href={ROUTES.booking}
-          className={cn(buttonVariants({ variant: "cta", size: "pill" }))}
+          className={cn(buttonVariants({ variant: "brand", size: "block" }))}
         >
           Book an Appointment
         </Link>
@@ -49,7 +49,7 @@ export function ConfirmationPass({ shop }: { shop: Shop }) {
   const { barber } = booking;
 
   return (
-    <article className="glass w-full max-w-xl space-y-6 rounded-md p-5 md:space-y-8 md:p-10">
+    <article className="panel w-full max-w-xl space-y-6 rounded-md p-5 md:space-y-8 md:p-10">
       <div className="space-y-3 border-b border-outline-variant pb-6">
         <div className="flex items-center justify-between gap-4">
           <p className="type-label-md inline-flex items-center gap-1.5 rounded-full bg-primary-container px-3.5 py-1 text-on-primary-container">
@@ -119,7 +119,7 @@ export function ConfirmationPass({ shop }: { shop: Shop }) {
           href={`data:text/calendar;charset=utf-8,${encodeURIComponent(toCalendarFile(booking, shop))}`}
           download={`${booking.reference}.ics`}
           className={cn(
-            buttonVariants({ variant: "cta", size: "pill" }),
+            buttonVariants({ variant: "brand", size: "block" }),
             "h-12 text-sm"
           )}
         >

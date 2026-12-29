@@ -22,13 +22,13 @@ export default async function SignInPage() {
           sizes="(min-width: 64rem) 90vw, 1px"
           className="object-cover max-lg:hidden"
         />
-        <div className="absolute inset-0 bg-linear-to-t from-black/95 via-black/75 to-black/70 max-lg:hidden" />
+        <div className="absolute inset-0 bg-linear-to-t from-ink/95 via-ink/75 to-ink/70 max-lg:hidden" />
 
         <header className="relative flex h-16 items-center justify-between gap-4 px-5 md:px-12 lg:h-auto lg:px-0">
           <Logo />
           <Link
             href={ROUTES.home}
-            className={cn(buttonVariants({ variant: "glass", size: "pill" }), "px-4")}
+            className={cn(buttonVariants({ variant: "quiet", size: "block" }), "px-4")}
           >
             <span aria-hidden="true">←</span>
             <span>

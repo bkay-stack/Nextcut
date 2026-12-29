@@ -35,7 +35,7 @@ export function Receipt({
   return (
     <aside
       aria-labelledby="receipt-heading"
-      className="glass space-y-6 rounded-md p-5 md:p-7 lg:sticky lg:top-28 lg:col-span-4"
+      className="panel space-y-6 rounded-md p-5 md:p-7 lg:sticky lg:top-28 lg:col-span-4"
     >
       <div className="space-y-1 border-b border-outline-variant pb-4">
         <p className="type-label-sm text-on-surface-variant uppercase">
@@ -70,8 +70,8 @@ export function Receipt({
       </dl>
       <Button
         type="submit"
-        variant="cta"
-        size="pill"
+        variant="brand"
+        size="block"
         className="h-12 w-full text-sm"
       >
         Confirm Appointment

@@ -21,8 +21,8 @@ export function FilterPills<Id extends string>({
       {[{ id: ALL, label: "All" } as const, ...options].map((option) => (
         <Button
           key={option.id}
-          variant={option.id === value ? "cta" : "glass"}
-          size="pill"
+          variant={option.id === value ? "brand" : "quiet"}
+          size="block"
           aria-pressed={option.id === value}
           onClick={() => onChange(option.id)}
           className="px-5"

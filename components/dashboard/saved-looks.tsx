@@ -7,7 +7,7 @@ export function SavedLooks({ looks }: { looks: LookbookItem[] }) {
   return (
     <section
       aria-labelledby="looks-heading"
-      className="space-y-3 md:glass md:space-y-4 md:rounded-md md:p-6"
+      className="space-y-3 md:panel md:space-y-4 md:rounded-md md:p-6"
     >
       <div className="flex items-baseline justify-between">
         <h2 id="looks-heading" className="type-headline-sm">

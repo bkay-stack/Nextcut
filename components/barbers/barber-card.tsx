@@ -11,7 +11,7 @@ import type { Barber } from "@/types";
 
 export function BarberCard({ barber }: { barber: Barber }) {
   return (
-    <article className="glass flex h-full flex-col justify-between gap-6 rounded-md p-5 md:p-6">
+    <article className="panel flex h-full flex-col justify-between gap-6 rounded-md p-5 md:p-6">
       <div className="space-y-4">
         <div className="flex items-start justify-between gap-3">
           <Image
@@ -41,7 +41,7 @@ export function BarberCard({ barber }: { barber: Barber }) {
       <Link
         href={bookingHref({ barber: barber.id })}
         className={cn(
-          buttonVariants({ variant: "cta", size: "pill" }),
+          buttonVariants({ variant: "brand", size: "block" }),
           "h-11 w-full"
         )}
       >

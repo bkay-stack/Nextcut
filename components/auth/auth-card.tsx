@@ -28,7 +28,7 @@ export function AuthCard({ barbers }: { barbers: Barber[] }) {
   return (
     <section
       aria-labelledby="auth-heading"
-      className="glass w-full max-w-md space-y-6 rounded-md p-6 md:space-y-8 md:p-10"
+      className="panel w-full max-w-md space-y-6 rounded-md p-6 md:space-y-8 md:p-10"
     >
       <div className="space-y-2">
         <p className="type-label-sm text-primary-text uppercase">
@@ -53,13 +53,13 @@ export function AuthCard({ barbers }: { barbers: Barber[] }) {
       <div
         role="group"
         aria-label="Sign in or sign up"
-        className="grid grid-cols-2 gap-1.5 rounded-full border border-outline-variant bg-dark-surface p-1"
+        className="grid grid-cols-2 gap-1.5 rounded border border-outline-variant bg-dark-surface p-1"
       >
         {MODES.map(({ id, label }) => (
           <Button
             key={id}
-            variant={mode === id ? "cta" : "ghost"}
-            size="pill"
+            variant={mode === id ? "brand" : "ghost"}
+            size="block"
             aria-pressed={mode === id}
             onClick={() => setMode(id)}
           >
@@ -98,8 +98,8 @@ export function AuthCard({ barbers }: { barbers: Barber[] }) {
         <PasswordField isNew={!isSignIn} />
         <Button
           type="submit"
-          variant="cta"
-          size="pill"
+          variant="brand"
+          size="block"
           disabled
           className="h-12 w-full text-sm"
         >
@@ -112,10 +112,10 @@ export function AuthCard({ barbers }: { barbers: Barber[] }) {
           or continue with
         </p>
         <div className="grid grid-cols-2 gap-3">
-          <Button variant="glass" size="pill" disabled>
+          <Button variant="quiet" size="block" disabled>
             Apple
           </Button>
-          <Button variant="glass" size="pill" disabled>
+          <Button variant="quiet" size="block" disabled>
             Google
           </Button>
         </div>

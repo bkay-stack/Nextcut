@@ -14,7 +14,7 @@ export function Hero({
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative isolate overflow-hidden bg-ink text-paper [--focus:var(--color-paper)]"
+      className="relative isolate overflow-hidden bg-ink text-paper"
     >
       {/* On a wide screen the photo fills the right side, clear of the booking form */}
       <div className="absolute inset-y-0 right-0 -z-10 w-full lg:w-3/4">

@@ -87,7 +87,7 @@ export function ReservationCard({ shopName }: { shopName: string }) {
       ref={sectionRef}
       tabIndex={-1}
       aria-labelledby="reservation-heading"
-      className="glass-amber rounded-md p-5 outline-none md:p-8"
+      className="panel-accent rounded-md p-5 outline-none md:p-8"
     >
       {appointment ? (
         <div className="space-y-4 md:space-y-6">
@@ -128,15 +128,15 @@ export function ReservationCard({ shopName }: { shopName: string }) {
             </div>
             <div className="grid grid-cols-2 gap-3 sm:flex">
               <Button
-                variant="glass"
-                size="pill"
+                variant="quiet"
+                size="block"
                 onClick={() => setIsConfirming(true)}
               >
                 Cancel
               </Button>
               <Link
                 href={ROUTES.booking}
-                className={cn(buttonVariants({ variant: "cta", size: "pill" }))}
+                className={cn(buttonVariants({ variant: "brand", size: "block" }))}
               >
                 Reschedule
               </Link>
@@ -155,7 +155,7 @@ export function ReservationCard({ shopName }: { shopName: string }) {
           </div>
           <Link
             href={ROUTES.booking}
-            className={cn(buttonVariants({ variant: "cta", size: "pill" }))}
+            className={cn(buttonVariants({ variant: "brand", size: "block" }))}
           >
             Book Appointment
           </Link>
@@ -177,12 +177,12 @@ export function ReservationCard({ shopName }: { shopName: string }) {
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <DialogClose render={<Button variant="glass" size="pill" />}>
+            <DialogClose render={<Button variant="quiet" size="block" />}>
               Keep It
             </DialogClose>
             <Button
-              variant="cta"
-              size="pill"
+              variant="brand"
+              size="block"
               onClick={() => {
                 cancel();
                 setIsConfirming(false);

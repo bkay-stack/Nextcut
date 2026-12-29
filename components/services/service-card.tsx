@@ -14,7 +14,7 @@ export function ServiceCard({ service }: { service: Service }) {
   const category = SERVICE_CATEGORIES.find(({ id }) => id === service.category);
 
   return (
-    <article className="glass flex h-full flex-col justify-between gap-6 rounded-md p-5 md:p-8">
+    <article className="panel flex h-full flex-col justify-between gap-6 rounded-md p-5 md:p-8">
       <div className="space-y-4">
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1">
@@ -82,7 +82,7 @@ export function ServiceCard({ service }: { service: Service }) {
       <Link
         href={bookingHref({ service: service.id, addOns })}
         className={cn(
-          buttonVariants({ variant: "cta", size: "pill" }),
+          buttonVariants({ variant: "brand", size: "block" }),
           "h-11 w-full text-sm"
         )}
       >

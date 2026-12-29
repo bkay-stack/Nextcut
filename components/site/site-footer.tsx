@@ -10,10 +10,10 @@ export async function SiteFooter() {
 
   return (
     <footer className="border-t border-outline-variant bg-dark-surface py-10 md:py-16">
-      <div className="type-body-sm mx-auto grid max-w-page grid-cols-2 gap-x-6 gap-y-8 px-5 text-on-dark-surface-variant md:px-12 lg:grid-cols-4 lg:gap-12">
+      <div className="type-body-sm mx-auto grid max-w-page grid-cols-2 gap-x-6 gap-y-8 px-5 text-on-surface-variant md:px-12 lg:grid-cols-4 lg:gap-12">
         <div className="col-span-2 space-y-4 text-on-surface sm:col-span-1">
           <Logo />
-          <p className="text-on-dark-surface-variant">
+          <p className="text-on-surface-variant">
             Afro-minimalist grooming atelier dedicated to precision, stillness,
             and craft.
           </p>
