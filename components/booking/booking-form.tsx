@@ -87,7 +87,7 @@ export function BookingForm({
       barber: {
         name: barber.name,
         title: barber.title,
-        imageUrl: barber.imageUrl,
+        image: barber.image,
       },
       date,
       time,

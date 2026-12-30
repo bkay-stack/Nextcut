@@ -8,11 +8,11 @@ import type { Barber } from "@/types";
  * screen readers.
  */
 export function BarberPhoto({
-  barber: { name, imageUrl },
+  barber: { name, image },
   sizes,
   className,
 }: {
-  barber: Pick<Barber, "name" | "imageUrl">;
+  barber: Pick<Barber, "name" | "image">;
   sizes: string;
   className?: string;
 }) {
@@ -24,9 +24,9 @@ export function BarberPhoto({
         className
       )}
     >
-      {imageUrl ? (
+      {image ? (
         <Photo
-          src={imageUrl}
+          src={image}
           alt=""
           sizes={sizes}
           className="object-cover object-top"

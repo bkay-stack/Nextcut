@@ -102,7 +102,7 @@ const SERVICES: Service[] = [
   },
 ];
 
-/** The real barbers. Add an imageUrl to each once there are photos. */
+/** The real barbers. Add an image to each once there are photos. */
 const BARBERS: Barber[] = [
   { id: "kevin", name: "Kevin", title: "Barber" },
   { id: "evans", name: "Evans", title: "Barber" },
@@ -119,37 +119,37 @@ const LOOKBOOK: LookbookItem[] = [
     id: "high-skin-fade",
     title: "High Skin Fade",
     category: "skin-fades",
-    imageUrl: skinFade.src,
+    image: skinFade,
   },
   {
     id: "clipper-line-up",
     title: "Clipper Line-Up",
     category: "in-the-chair",
-    imageUrl: clipperLineUp.src,
+    image: clipperLineUp,
   },
   {
     id: "flat-top-afro",
     title: "Flat Top Afro",
     category: "tapered-afro",
-    imageUrl: flatTopAfro.src,
+    image: flatTopAfro,
   },
   {
     id: "beard-sculpt",
     title: "Full Beard Sculpt",
     category: "beard-sculpt",
-    imageUrl: beardSculpt.src,
+    image: beardSculpt,
   },
   {
     id: "curly-top-fade",
     title: "Curly Top Fade",
     category: "in-the-chair",
-    imageUrl: curlyFade.src,
+    image: curlyFade,
   },
   {
     id: "360-waves",
     title: "360 Waves",
     category: "skin-fades",
-    imageUrl: waves.src,
+    image: waves,
   },
 ];
 

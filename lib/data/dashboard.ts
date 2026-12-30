@@ -87,13 +87,13 @@ const SAMPLE_DASHBOARD: Dashboard = {
       id: "high-skin-fade",
       title: "High Skin Fade",
       category: "skin-fades",
-      imageUrl: skinFade.src,
+      image: skinFade,
     },
     {
       id: "flat-top-afro",
       title: "Flat Top Afro",
       category: "tapered-afro",
-      imageUrl: flatTopAfro.src,
+      image: flatTopAfro,
     },
   ],
 };

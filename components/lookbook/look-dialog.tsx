@@ -25,7 +25,7 @@ import type { LookbookItem } from "@/types";
  * to book. The photo's frame needs to be positioned.
  */
 export function LookDialog({
-  item: { title, category, imageUrl, barberId },
+  item: { title, category, image, barberId },
   credit,
 }: {
   item: LookbookItem;
@@ -62,7 +62,7 @@ export function LookDialog({
       >
         <div className="relative h-[55dvh] overflow-hidden md:h-[min(80dvh,42rem)]">
           <Photo
-            src={imageUrl}
+            src={image}
             alt=""
             sizes="(min-width: 48rem) 540px, 100vw"
             className="photo-settle object-cover"

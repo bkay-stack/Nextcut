@@ -58,7 +58,7 @@ export function Gallery({
             >
               <div className="relative aspect-3/4 overflow-hidden">
                 <Photo
-                  src={item.imageUrl}
+                  src={item.image}
                   alt=""
                   loading={index < 2 ? "eager" : "lazy"}
                   sizes="(min-width: 64rem) 33vw, 50vw"
