@@ -1,9 +1,10 @@
 import { Fragment, Suspense, type CSSProperties } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { QuickBooking } from "@/components/landing/quick-booking";
-import { NextSlot } from "@/components/site/next-slot";
+import { NextSlot, NextSlotSkeleton } from "@/components/site/next-slot";
+import { Photo } from "@/components/site/photo";
 import { ROUTES } from "@/constants/routes";
+import heroHaircut from "@/public/images/hero-haircut.jpg";
 import type { Barber, Service } from "@/types";
 
 const HEADLINE = ["Your Style.", "Your Identity.", "Your Barber."];
@@ -29,10 +30,9 @@ export function Hero({
           * Cropped above another shop's logo on the cape.
           */}
         <div className="hero-parallax photo-zoom absolute inset-0">
-          <Image
-            src="/images/hero-haircut.jpg"
+          <Photo
+            src={heroHaircut}
             alt="A barber trimming a client’s hairline with clippers"
-            fill
             preload
             sizes="(min-width: 64rem) 50vw, 100vw"
             className="photo-settle object-cover object-[50%_80%] lg:object-[55%_50%]"
@@ -68,7 +68,7 @@ export function Hero({
               services={services}
               barbers={barbers}
               nextSlot={
-                <Suspense fallback="Checking times…">
+                <Suspense fallback={<NextSlotSkeleton />}>
                   <NextSlot barberIds={barbers.map(({ id }) => id)} />
                 </Suspense>
               }

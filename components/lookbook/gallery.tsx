@@ -1,11 +1,11 @@
 "use client";
 
 import { startTransition, useState, ViewTransition } from "react";
-import Image from "next/image";
 import { LookDialog } from "@/components/lookbook/look-dialog";
 import { Reveal } from "@/components/motion/reveal";
 import { ALL, FilterPills } from "@/components/site/filter-pills";
 import { PageHeading } from "@/components/site/page-heading";
+import { Photo } from "@/components/site/photo";
 import { LOOKBOOK_CATEGORIES } from "@/constants/booking";
 import type { Barber, LookbookCategory, LookbookItem } from "@/types";
 
@@ -51,13 +51,15 @@ export function Gallery({
             <Reveal
               as="li"
               index={index % 3}
+              // The rows in view at first. By place in the full list, which
+              // filtering leaves alone, so no photo moves in twice
+              immediate={items.indexOf(item) < 4}
               className="group/photo cursor-pointer flex flex-col overflow-hidden rounded-md border border-outline-variant bg-surface-container-low"
             >
               <div className="relative aspect-3/4 overflow-hidden">
-                <Image
+                <Photo
                   src={item.imageUrl}
                   alt=""
-                  fill
                   loading={index < 2 ? "eager" : "lazy"}
                   // Wide photos are cropped to the tile, so ask for a larger file
                   sizes={

@@ -1,4 +1,5 @@
 import { connection } from "next/server";
+import { SkeletonText } from "@/components/ui/skeleton";
 import { addDays, getOpenDays, getOpenSlots, toShopTime } from "@/lib/availability";
 import { getShop } from "@/lib/data/shop";
 import { formatDate, formatTime } from "@/lib/format";
@@ -29,4 +30,13 @@ export async function NextSlot({
         ? "Tomorrow"
         : formatDate(date, "short");
   return `${prefix}${day} • ${formatTime(time)}`;
+}
+
+export function NextSlotSkeleton() {
+  return (
+    <>
+      <span className="sr-only">Checking times…</span>
+      <SkeletonText className="w-32" />
+    </>
+  );
 }

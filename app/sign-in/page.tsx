@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { AuthCard } from "@/components/auth/auth-card";
 import { PageTransition } from "@/components/motion/page-transition";
 import { Logo } from "@/components/site/logo";
+import { Photo } from "@/components/site/photo";
 import { buttonVariants } from "@/components/ui/button";
 import { ROUTES } from "@/constants/routes";
 import { getBarbers } from "@/lib/data/shop";
 import { cn } from "@/lib/utils";
+import atelierInterior from "@/public/images/sample/atelier-interior.jpg";
 
 export const metadata: Metadata = { title: "Sign In" };
 
@@ -31,11 +32,10 @@ export default async function SignInPage() {
 
           <div className="group/photo cursor-pointer photo-wipe relative min-h-64 flex-1 overflow-hidden rounded-md max-lg:hidden">
             <div className="photo-zoom absolute inset-0">
-              <Image
-                src="/images/sample/atelier-interior.jpg"
+              <Photo
+                src={atelierInterior}
                 alt=""
-                fill
-                loading="eager"
+                // Not loaded early, so phones, which hide it, never download it.
                 // The photo is wide and the frame is tall, so ask for a larger file
                 sizes="(min-width: 64rem) 90vw, 1px"
                 className="photo-settle object-cover"

@@ -62,6 +62,17 @@
     animation: motion-burst 1100ms var(--ease-atelier) 450ms backwards;
   }
 
+  /* The scroll entrances below, for what is already on screen */
+  [data-enter="rise"] {
+    animation: motion-enter 700ms var(--ease-atelier) backwards;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+  [data-enter="photo"] > * {
+    animation:
+      motion-wipe-up 1000ms var(--ease-atelier) backwards,
+      motion-enter-photo 1600ms var(--ease-atelier) backwards;
+  }
+
   /* ---- On scroll ---- */
 
   /* Without scripts nothing would ever show these, so only hide them with scripts */
@@ -109,6 +120,22 @@
     }
   }
 
+  /* ---- While loading ---- */
+
+  .skeleton-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, white 70%, transparent),
+      transparent
+    );
+    transform: translateX(-100%);
+    animation: motion-shimmer 1600ms ease-in-out infinite;
+  }
+
   /* ---- Always moving ---- */
 
   .marquee-track {
@@ -117,6 +144,23 @@
   .marquee:hover .marquee-track,
   .marquee[data-paused] .marquee-track {
     animation-play-state: paused;
+  }
+}
+
+/* Fades off a photo once it has loaded, and never covers it without scripts */
+.photo-skeleton {
+  transition:
+    opacity 400ms var(--ease-atelier),
+    visibility 400ms;
+  &[data-settled] {
+    opacity: 0;
+    visibility: hidden;
+  }
+  &[data-settled]::after {
+    animation: none;
+  }
+  @media (scripting: none) {
+    display: none;
   }
 }
 
@@ -162,6 +206,12 @@
 @keyframes motion-rise {
   from { opacity: 0; transform: translateY(28px); }
 }
+@keyframes motion-enter {
+  from { opacity: 0; transform: translateY(40px); }
+}
+@keyframes motion-enter-photo {
+  from { scale: 1.2; }
+}
 @keyframes motion-line {
   from { transform: translateY(105%); }
 }
@@ -190,6 +240,9 @@
     opacity: 0;
     transform: translate(var(--x), var(--y)) rotate(var(--turn));
   }
+}
+@keyframes motion-shimmer {
+  60%, to { transform: translateX(100%); }
 }
 @keyframes motion-parallax {
   from { transform: translateY(-6%) scale(1.14); }

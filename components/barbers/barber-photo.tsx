@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Photo } from "@/components/site/photo";
 import { cn } from "@/lib/utils";
 import type { Barber } from "@/types";
 
@@ -25,10 +25,9 @@ export function BarberPhoto({
       )}
     >
       {imageUrl ? (
-        <Image
+        <Photo
           src={imageUrl}
           alt=""
-          fill
           sizes={sizes}
           className="object-cover object-top"
         />

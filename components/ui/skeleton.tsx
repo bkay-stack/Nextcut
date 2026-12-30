@@ -1,13 +1,28 @@
 import { cn } from "cn"
 
-function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
+/** A gray shape that stands in for something still loading. */
+function Skeleton({ className, ...props }: React.ComponentProps<"span">) {
   return (
-    <div
+    <span
+      aria-hidden="true"
       data-slot="skeleton"
-      className={cn("animate-pulse rounded-md bg-muted", className)}
+      className={cn(
+        "skeleton-shimmer relative block overflow-hidden rounded-sm bg-muted",
+        className
+      )}
       {...props}
     />
   )
 }
 
-export { Skeleton }
+/** One line of text. It takes the type size of the element around it. */
+function SkeletonText({ className, ...props }: React.ComponentProps<"span">) {
+  return (
+    <Skeleton
+      className={cn("inline-block h-[0.75em] max-w-full", className)}
+      {...props}
+    />
+  )
+}
+
+export { Skeleton, SkeletonText }
