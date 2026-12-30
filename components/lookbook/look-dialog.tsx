@@ -65,6 +65,7 @@ export function LookDialog({
             src={image}
             alt=""
             sizes="(min-width: 48rem) 540px, 100vw"
+            quality={85}
             className="photo-settle object-cover"
           />
         </div>
