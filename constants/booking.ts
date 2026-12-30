@@ -21,7 +21,7 @@ export const LOOKBOOK_CATEGORIES = [
   { id: "skin-fades", label: "Skin Fades" },
   { id: "tapered-afro", label: "Tapered Afro" },
   { id: "beard-sculpt", label: "Beard Sculpt" },
-  { id: "atelier-space", label: "Atelier Space" },
+  { id: "in-the-chair", label: "In the Chair" },
 ] as const;
 
 /** The service that gives the cut in a lookbook photo. */

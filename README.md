@@ -93,4 +93,17 @@ Run `npm run lint`, `npm test` and `npm run build` before you open a pull reques
 
 ## Photo credits
 
-The home page photo is by [Ato Aikins on Unsplash](https://unsplash.com/photos/9ORXOd7g01s). The photos in `public/images/sample` are placeholders whose source is not recorded, so replace them before launch and do not reuse them.
+All photos of people are free Unsplash photos, not of the shop or its barbers. Replace them with the shop's own when there are some.
+
+| Photo | Shown on | By |
+| --- | --- | --- |
+| `hero-haircut.jpg` | Home | [Ato Aikins](https://unsplash.com/photos/9ORXOd7g01s) |
+| `fresh-fade.jpg` | About | [Glen Anthony](https://unsplash.com/photos/Rx3IDTaKVnM) |
+| `curly-fade.jpg` | Lookbook, sign-in | [Obi](https://unsplash.com/photos/-sRVfY0f2d8) |
+| `clipper-line-up.jpg` | Lookbook | [Rinald Rolle](https://unsplash.com/photos/_49_L5KmMq4) |
+| `skin-fade.jpg` | Lookbook, dashboard | [Ibrahim Nkrumah-Boateng](https://unsplash.com/photos/2ceeRTLilCg) |
+| `flat-top-afro.jpg` | Lookbook, dashboard | [Joshua hansome Adroit](https://unsplash.com/photos/5RgtC-H85xY) |
+| `beard-sculpt.jpg` | Lookbook | [Osheen Turnbull](https://unsplash.com/photos/85rUAzBoRSo) |
+| `waves.jpg` | Lookbook | [Kingsley Osei-Abrah](https://unsplash.com/photos/9KmzY22Tz-4) |
+
+`sample/map.jpg` is a placeholder whose source is not recorded, so replace it before launch and do not reuse it.

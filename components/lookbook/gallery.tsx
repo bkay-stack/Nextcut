@@ -58,15 +58,10 @@ export function Gallery({
             >
               <div className="relative aspect-3/4 overflow-hidden">
                 <Photo
-                  src={item.imageUrl}
+                  src={item.image}
                   alt=""
                   loading={index < 2 ? "eager" : "lazy"}
-                  // Wide photos are cropped to the tile, so ask for a larger file
-                  sizes={
-                    item.category === "atelier-space"
-                      ? "(min-width: 64rem) 66vw, 100vw"
-                      : "(min-width: 64rem) 33vw, 50vw"
-                  }
+                  sizes="(min-width: 64rem) 33vw, 50vw"
                   className="object-cover photo-zoom"
                 />
                 <LookDialog item={item} credit={credit(item)} />

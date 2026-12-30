@@ -21,14 +21,14 @@ export function SavedLooks({ looks }: { looks: LookbookItem[] }) {
         </Link>
       </div>
       <ul className="grid grid-cols-2 gap-3">
-        {looks.map(({ id, title, imageUrl }) => (
+        {looks.map(({ id, title, image }) => (
           <li key={id} className="group/photo cursor-pointer space-y-1.5">
             <div className="relative aspect-square overflow-hidden rounded border border-outline-variant">
               <Photo
-                src={imageUrl}
+                src={image}
                 alt=""
                 sizes="(min-width: 64rem) 160px, 50vw"
-                className="object-cover photo-zoom"
+                className="object-cover object-[50%_20%] photo-zoom"
               />
             </div>
             <p className="type-body-sm text-on-surface-variant">{title}</p>

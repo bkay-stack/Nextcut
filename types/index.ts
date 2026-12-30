@@ -1,3 +1,4 @@
+import type { StaticImageData } from "next/image";
 import type {
   APPOINTMENT_STATUSES,
   BOOKING_STEPS,
@@ -70,7 +71,7 @@ export type Barber = {
   name: string;
   title: string;
   /** Missing until there is a photo of them. */
-  imageUrl?: string;
+  image?: StaticImageData;
 };
 
 export type LookbookCategory = (typeof LOOKBOOK_CATEGORIES)[number]["id"];
@@ -79,8 +80,8 @@ export type LookbookItem = {
   id: string;
   title: string;
   category: LookbookCategory;
-  imageUrl: string;
-  /** Missing for photos of the space rather than a cut. */
+  image: StaticImageData;
+  /** Missing unless the photo shows this barber's own work. */
   barberId?: Barber["id"];
 };
 
@@ -141,7 +142,7 @@ export type AppointmentSummary = Pick<
   "id" | "date" | "time" | "durationMinutes" | "total"
 > & {
   serviceName: string;
-  barber: Pick<Barber, "name" | "title" | "imageUrl">;
+  barber: Pick<Barber, "name" | "title" | "image">;
   chair: string;
 };
 
@@ -152,7 +153,7 @@ export type BookingReceipt = Pick<
 > & {
   serviceName: string;
   addOnNames: string[];
-  barber: Pick<Barber, "name" | "title" | "imageUrl">;
+  barber: Pick<Barber, "name" | "title" | "image">;
 };
 
 export type Dashboard = {

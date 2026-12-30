@@ -1,9 +1,9 @@
-import atelierInterior from "@/public/images/sample/atelier-interior.jpg";
-import beardSculpt from "@/public/images/sample/beard-sculpt.jpg";
-import cedarLinen from "@/public/images/sample/cedar-linen.jpg";
-import crownTaper from "@/public/images/sample/crown-taper.jpg";
-import lowDropFade from "@/public/images/sample/low-drop-fade.jpg";
-import waveTaper from "@/public/images/sample/wave-taper.jpg";
+import beardSculpt from "@/public/images/beard-sculpt.jpg";
+import clipperLineUp from "@/public/images/clipper-line-up.jpg";
+import curlyFade from "@/public/images/curly-fade.jpg";
+import flatTopAfro from "@/public/images/flat-top-afro.jpg";
+import skinFade from "@/public/images/skin-fade.jpg";
+import waves from "@/public/images/waves.jpg";
 import type {
   Barber,
   LookbookItem,
@@ -102,7 +102,7 @@ const SERVICES: Service[] = [
   },
 ];
 
-/** The real barbers. Add an imageUrl to each once there are photos. */
+/** The real barbers. Add an image to each once there are photos. */
 const BARBERS: Barber[] = [
   { id: "kevin", name: "Kevin", title: "Barber" },
   { id: "evans", name: "Evans", title: "Barber" },
@@ -110,42 +110,46 @@ const BARBERS: Barber[] = [
   { id: "dubi", name: "Dubi", title: "Barber" },
 ];
 
+/*
+ * Free Unsplash photos, credited in the README, until there are photos of the
+ * shop's own work. They are not by its barbers, so leave barberId out.
+ */
 const LOOKBOOK: LookbookItem[] = [
   {
     id: "high-skin-fade",
     title: "High Skin Fade",
     category: "skin-fades",
-    imageUrl: lowDropFade.src,
+    image: skinFade,
   },
   {
-    id: "oak-suite",
-    title: "SoHo Oak Suite",
-    category: "atelier-space",
-    imageUrl: atelierInterior.src,
+    id: "clipper-line-up",
+    title: "Clipper Line-Up",
+    category: "in-the-chair",
+    image: clipperLineUp,
   },
   {
-    id: "sculpted-tapered-afro",
-    title: "Sculpted Tapered Afro",
+    id: "flat-top-afro",
+    title: "Flat Top Afro",
     category: "tapered-afro",
-    imageUrl: crownTaper.src,
+    image: flatTopAfro,
   },
   {
-    id: "razor-beard-sculpt",
-    title: "Razor Beard Sculpt",
+    id: "beard-sculpt",
+    title: "Full Beard Sculpt",
     category: "beard-sculpt",
-    imageUrl: beardSculpt.src,
+    image: beardSculpt,
   },
   {
-    id: "cedar-linen",
-    title: "Cedar & Linen Ritual",
-    category: "atelier-space",
-    imageUrl: cedarLinen.src,
+    id: "curly-top-fade",
+    title: "Curly Top Fade",
+    category: "in-the-chair",
+    image: curlyFade,
   },
   {
-    id: "wave-taper",
-    title: "360 Wave Temple Taper",
+    id: "360-waves",
+    title: "360 Waves",
     category: "skin-fades",
-    imageUrl: waveTaper.src,
+    image: waves,
   },
 ];
 

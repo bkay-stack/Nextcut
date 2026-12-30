@@ -25,7 +25,7 @@ import type { LookbookItem } from "@/types";
  * to book. The photo's frame needs to be positioned.
  */
 export function LookDialog({
-  item: { title, category, imageUrl, barberId },
+  item: { title, category, image, barberId },
   credit,
 }: {
   item: LookbookItem;
@@ -34,7 +34,7 @@ export function LookDialog({
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const leaving = useRef(false);
-  // Photos of the space are not of a cut, so they have no service
+  // Photos of barbers at work are not of one service, so they have none
   const service = LOOKBOOK_SERVICES[category];
   const href = service
     ? bookingHref({ service, barber: barberId })
@@ -62,10 +62,9 @@ export function LookDialog({
       >
         <div className="relative h-[55dvh] overflow-hidden md:h-[min(80dvh,42rem)]">
           <Photo
-            src={imageUrl}
+            src={image}
             alt=""
-            // Wide photos are cropped to the frame, so ask for a larger file
-            sizes="(min-width: 48rem) 900px, 150vw"
+            sizes="(min-width: 48rem) 540px, 100vw"
             className="photo-settle object-cover"
           />
         </div>

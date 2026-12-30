@@ -1,6 +1,6 @@
 import { Reveal } from "@/components/motion/reveal";
 import { Photo } from "@/components/site/photo";
-import groomingTools from "@/public/images/sample/grooming-tools.jpg";
+import freshFade from "@/public/images/fresh-fade.jpg";
 
 const PRINCIPLES = [
   {
@@ -40,14 +40,15 @@ export function Philosophy({ as: Heading = "h2" }: { as?: "h1" | "h2" }) {
           immediate
           className="group/photo cursor-pointer relative h-56 overflow-hidden rounded-md border border-outline-variant sm:h-80 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:h-115"
         >
+          {/* Photo by Glen Anthony: https://unsplash.com/photos/Rx3IDTaKVnM */}
           <div className="absolute inset-0">
             <Photo
-              src={groomingTools}
-              alt="Wooden combs, a stoneware bowl, scissors and a linen towel on a dark wood table"
+              src={freshFade}
+              alt="A client with a fresh skin fade in a busy barbershop"
               // Near the top of the About page, so start on it at once
               loading="eager"
               sizes="(min-width: 80rem) 560px, (min-width: 64rem) 45vw, 100vw"
-              className="parallax photo-zoom object-cover"
+              className="parallax photo-zoom object-cover object-[80%_50%]"
             />
           </div>
         </Reveal>

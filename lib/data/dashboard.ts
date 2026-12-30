@@ -1,5 +1,5 @@
-import crownTaper from "@/public/images/sample/crown-taper.jpg";
-import lowDropFade from "@/public/images/sample/low-drop-fade.jpg";
+import flatTopAfro from "@/public/images/flat-top-afro.jpg";
+import skinFade from "@/public/images/skin-fade.jpg";
 import type { Dashboard } from "@/types";
 
 const KEVIN = { id: "kevin", name: "Kevin", title: "Barber" };
@@ -84,16 +84,16 @@ const SAMPLE_DASHBOARD: Dashboard = {
   },
   savedLooks: [
     {
-      id: "low-drop-fade",
-      title: "Low Drop Fade",
+      id: "high-skin-fade",
+      title: "High Skin Fade",
       category: "skin-fades",
-      imageUrl: lowDropFade.src,
+      image: skinFade,
     },
     {
-      id: "crown-taper",
-      title: "Crown Taper",
+      id: "flat-top-afro",
+      title: "Flat Top Afro",
       category: "tapered-afro",
-      imageUrl: crownTaper.src,
+      image: flatTopAfro,
     },
   ],
 };
