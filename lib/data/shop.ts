@@ -3,6 +3,7 @@ import clipperLineUp from "@/public/images/clipper-line-up.jpg";
 import curlyFade from "@/public/images/curly-fade.jpg";
 import flatTopAfro from "@/public/images/flat-top-afro.jpg";
 import lowFade from "@/public/images/low-fade.jpg";
+import lowTaperFade from "@/public/images/low-taper-fade.jpg";
 import skinFade from "@/public/images/skin-fade.jpg";
 import waves from "@/public/images/waves.jpg";
 import type {
@@ -121,6 +122,12 @@ const LOOKBOOK: LookbookItem[] = [
     title: "Low Fade",
     category: "skin-fades",
     image: lowFade,
+  },
+  {
+    id: "low-taper-fade",
+    title: "Low Taper Fade",
+    category: "skin-fades",
+    image: lowTaperFade,
   },
   {
     id: "high-skin-fade",
