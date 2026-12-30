@@ -2,6 +2,7 @@ import beardSculpt from "@/public/images/beard-sculpt.jpg";
 import clipperLineUp from "@/public/images/clipper-line-up.jpg";
 import curlyFade from "@/public/images/curly-fade.jpg";
 import flatTopAfro from "@/public/images/flat-top-afro.jpg";
+import lowFade from "@/public/images/low-fade.jpg";
 import skinFade from "@/public/images/skin-fade.jpg";
 import waves from "@/public/images/waves.jpg";
 import type {
@@ -115,6 +116,12 @@ const BARBERS: Barber[] = [
  * shop's own work. They are not by its barbers, so leave barberId out.
  */
 const LOOKBOOK: LookbookItem[] = [
+  {
+    id: "low-fade",
+    title: "Low Fade",
+    category: "skin-fades",
+    image: lowFade,
+  },
   {
     id: "high-skin-fade",
     title: "High Skin Fade",
