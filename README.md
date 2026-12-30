@@ -93,7 +93,7 @@ Run `npm run lint`, `npm test` and `npm run build` before you open a pull reques
 
 ## Photo credits
 
-All photos of people are free Unsplash photos, not of the shop or its barbers. Replace them with the shop's own when there are some.
+The photos of people are free Unsplash photos or, where the table says so, from TikTok's @tizzykutz, which the owner says the site may use. The Unsplash ones are not of the shop or its barbers. Replace the photos with the shop's own when there are some.
 
 | Photo | Shown on | By |
 | --- | --- | --- |
@@ -104,6 +104,17 @@ All photos of people are free Unsplash photos, not of the shop or its barbers. R
 | `skin-fade.jpg` | Lookbook, dashboard | [Ibrahim Nkrumah-Boateng](https://unsplash.com/photos/2ceeRTLilCg) |
 | `flat-top-afro.jpg` | Lookbook, dashboard | [Joshua hansome Adroit](https://unsplash.com/photos/5RgtC-H85xY) |
 | `beard-sculpt.jpg` | Lookbook | [Osheen Turnbull](https://unsplash.com/photos/85rUAzBoRSo) |
-| `waves.jpg` | Lookbook | [Kingsley Osei-Abrah](https://unsplash.com/photos/9KmzY22Tz-4) |
+| `360-waves.jpg` | Lookbook | @tizzykutz on TikTok |
+| `burst-fade-mohawk.jpg` | Lookbook | @tizzykutz on TikTok |
+| `cornrows.jpg` | Lookbook | @tizzykutz on TikTok |
+| `curly-afro-taper.jpg` | Lookbook | @tizzykutz on TikTok |
+| `curly-drop-fade.jpg` | Lookbook | @tizzykutz on TikTok |
+| `curly-low-taper-fade.jpg` | Lookbook | @tizzykutz on TikTok |
+| `drop-fade.jpg` | Lookbook | @tizzykutz on TikTok |
+| `high-top-fade.jpg` | Lookbook | @tizzykutz on TikTok |
+| `sponge-curl-drop-fade.jpg` | Lookbook | @tizzykutz on TikTok |
+| `starter-locs.jpg` | Lookbook | @tizzykutz on TikTok |
+| `starter-locs-drop-fade.jpg` | Lookbook | @tizzykutz on TikTok |
+| `two-strand-twists.jpg` | Lookbook | @tizzykutz on TikTok |
 
 `sample/map.jpg` is a placeholder whose source is not recorded, so replace it before launch and do not reuse it.

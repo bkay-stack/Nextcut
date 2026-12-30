@@ -20,6 +20,7 @@ export const SERVICE_CATEGORIES = [
 export const LOOKBOOK_CATEGORIES = [
   { id: "skin-fades", label: "Skin Fades" },
   { id: "tapered-afro", label: "Tapered Afro" },
+  { id: "locs-braids", label: "Locs & Braids" },
   { id: "beard-sculpt", label: "Beard Sculpt" },
   { id: "in-the-chair", label: "In the Chair" },
 ] as const;

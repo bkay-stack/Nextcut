@@ -1,9 +1,20 @@
 import beardSculpt from "@/public/images/beard-sculpt.jpg";
+import burstFadeMohawk from "@/public/images/burst-fade-mohawk.jpg";
 import clipperLineUp from "@/public/images/clipper-line-up.jpg";
+import cornrows from "@/public/images/cornrows.jpg";
+import curlyAfroTaper from "@/public/images/curly-afro-taper.jpg";
+import curlyDropFade from "@/public/images/curly-drop-fade.jpg";
 import curlyFade from "@/public/images/curly-fade.jpg";
+import curlyLowTaperFade from "@/public/images/curly-low-taper-fade.jpg";
+import dropFade from "@/public/images/drop-fade.jpg";
 import flatTopAfro from "@/public/images/flat-top-afro.jpg";
+import highTopFade from "@/public/images/high-top-fade.jpg";
 import skinFade from "@/public/images/skin-fade.jpg";
-import waves from "@/public/images/waves.jpg";
+import spongeCurlDropFade from "@/public/images/sponge-curl-drop-fade.jpg";
+import starterLocs from "@/public/images/starter-locs.jpg";
+import starterLocsDropFade from "@/public/images/starter-locs-drop-fade.jpg";
+import twoStrandTwists from "@/public/images/two-strand-twists.jpg";
+import waves from "@/public/images/360-waves.jpg";
 import type {
   Barber,
   LookbookItem,
@@ -111,10 +122,83 @@ const BARBERS: Barber[] = [
 ];
 
 /*
- * Free Unsplash photos, credited in the README, until there are photos of the
- * shop's own work. They are not by its barbers, so leave barberId out.
+ * Free Unsplash photos and @tizzykutz's, credited in the README, until there
+ * are photos of the shop's own work. No barber here is known to have done
+ * them, so leave barberId out.
  */
 const LOOKBOOK: LookbookItem[] = [
+  {
+    id: "curly-drop-fade",
+    title: "Curly Drop Fade",
+    category: "skin-fades",
+    image: curlyDropFade,
+  },
+  {
+    id: "burst-fade-mohawk",
+    title: "Burst Fade Mohawk",
+    category: "skin-fades",
+    image: burstFadeMohawk,
+  },
+  {
+    id: "two-strand-twists",
+    title: "Two-Strand Twists",
+    category: "locs-braids",
+    image: twoStrandTwists,
+  },
+  {
+    id: "high-top-fade",
+    title: "High Top Fade",
+    category: "tapered-afro",
+    image: highTopFade,
+  },
+  {
+    id: "360-waves",
+    title: "360 Waves",
+    category: "skin-fades",
+    image: waves,
+  },
+  {
+    id: "starter-locs",
+    title: "Starter Locs",
+    category: "locs-braids",
+    image: starterLocs,
+  },
+  {
+    id: "drop-fade",
+    title: "Drop Fade",
+    category: "skin-fades",
+    image: dropFade,
+  },
+  {
+    id: "curly-afro-taper",
+    title: "Curly Afro Taper",
+    category: "tapered-afro",
+    image: curlyAfroTaper,
+  },
+  {
+    id: "cornrows",
+    title: "Cornrows",
+    category: "locs-braids",
+    image: cornrows,
+  },
+  {
+    id: "sponge-curl-drop-fade",
+    title: "Sponge Curl Drop Fade",
+    category: "skin-fades",
+    image: spongeCurlDropFade,
+  },
+  {
+    id: "starter-locs-drop-fade",
+    title: "Starter Locs with Drop Fade",
+    category: "locs-braids",
+    image: starterLocsDropFade,
+  },
+  {
+    id: "curly-low-taper-fade",
+    title: "Curly Low Taper Fade",
+    category: "skin-fades",
+    image: curlyLowTaperFade,
+  },
   {
     id: "high-skin-fade",
     title: "High Skin Fade",
@@ -144,12 +228,6 @@ const LOOKBOOK: LookbookItem[] = [
     title: "Curly Top Fade",
     category: "in-the-chair",
     image: curlyFade,
-  },
-  {
-    id: "360-waves",
-    title: "360 Waves",
-    category: "skin-fades",
-    image: waves,
   },
 ];
 
