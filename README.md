@@ -93,7 +93,7 @@ Run `npm run lint`, `npm test` and `npm run build` before you open a pull reques
 
 ## Photo credits
 
-All photos of people except `low-fade.jpg` and `low-taper-fade.jpg` are free Unsplash photos. None are of the shop or its barbers. Replace them with the shop's own when there are some.
+All photos of people except `low-fade.jpg`, `low-taper-fade.jpg` and `high-taper-fade.jpg` are free Unsplash photos. None are of the shop or its barbers. Replace them with the shop's own when there are some.
 
 | Photo | Shown on | By |
 | --- | --- | --- |
@@ -106,6 +106,7 @@ All photos of people except `low-fade.jpg` and `low-taper-fade.jpg` are free Uns
 | `beard-sculpt.jpg` | Lookbook | [Osheen Turnbull](https://unsplash.com/photos/85rUAzBoRSo) |
 | `low-fade.jpg` | Lookbook | From [Pinterest](https://www.pinterest.com/pin/420312577749024557/), linked to VAGA men's magazine. Confirm permission before launch |
 | `low-taper-fade.jpg` | Lookbook | Supplied by the owner, source not recorded. Confirm permission before launch |
+| `high-taper-fade.jpg` | Lookbook | Supplied by the owner, source not recorded. Confirm permission before launch |
 | `waves.jpg` | Lookbook | [Kingsley Osei-Abrah](https://unsplash.com/photos/9KmzY22Tz-4) |
 
 `sample/map.jpg` is a placeholder whose source is not recorded, so replace it before launch and do not reuse it.
