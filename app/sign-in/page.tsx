@@ -8,7 +8,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { ROUTES } from "@/constants/routes";
 import { getBarbers } from "@/lib/data/shop";
 import { cn } from "@/lib/utils";
-import atelierInterior from "@/public/images/sample/atelier-interior.jpg";
+import curlyFade from "@/public/images/curly-fade.jpg";
 
 export const metadata: Metadata = { title: "Sign In" };
 
@@ -30,14 +30,14 @@ export default async function SignInPage() {
             </Link>
           </header>
 
+          {/* Photo by Obi: https://unsplash.com/photos/-sRVfY0f2d8 */}
           <div className="group/photo cursor-pointer photo-wipe relative min-h-64 flex-1 overflow-hidden rounded-md max-lg:hidden">
             <div className="photo-zoom absolute inset-0">
               <Photo
-                src={atelierInterior}
+                src={curlyFade}
                 alt=""
                 // Not loaded early, so phones, which hide it, never download it.
-                // The photo is wide and the frame is tall, so ask for a larger file
-                sizes="(min-width: 64rem) 90vw, 1px"
+                sizes="(min-width: 64rem) 50vw, 1px"
                 className="photo-settle object-cover"
               />
             </div>

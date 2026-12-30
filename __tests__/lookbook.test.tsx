@@ -21,7 +21,7 @@ async function open(title: string) {
 }
 
 test("a photo of a cut opens larger, with a link that books its service", async () => {
-  const dialog = await open("Razor Beard Sculpt");
+  const dialog = await open("Full Beard Sculpt");
   expect(
     dialog.getByRole("link", { name: "Book this look" }).getAttribute("href")
   ).toBe("/booking?service=beard");
@@ -30,8 +30,8 @@ test("a photo of a cut opens larger, with a link that books its service", async 
   await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 });
 
-test("a photo of the space links to booking with nothing chosen", async () => {
-  const dialog = await open("SoHo Oak Suite");
+test("a photo of a barber at work links to booking with nothing chosen", async () => {
+  const dialog = await open("Clipper Line-Up");
   expect(
     dialog
       .getByRole("link", { name: "Book an appointment" })

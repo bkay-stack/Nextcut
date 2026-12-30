@@ -28,7 +28,7 @@ export function SavedLooks({ looks }: { looks: LookbookItem[] }) {
                 src={imageUrl}
                 alt=""
                 sizes="(min-width: 64rem) 160px, 50vw"
-                className="object-cover photo-zoom"
+                className="object-cover object-[50%_20%] photo-zoom"
               />
             </div>
             <p className="type-body-sm text-on-surface-variant">{title}</p>

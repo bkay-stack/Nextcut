@@ -80,7 +80,7 @@ export type LookbookItem = {
   title: string;
   category: LookbookCategory;
   imageUrl: string;
-  /** Missing for photos of the space rather than a cut. */
+  /** Missing unless the photo shows this barber's own work. */
   barberId?: Barber["id"];
 };
 

@@ -34,7 +34,7 @@ export function LookDialog({
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const leaving = useRef(false);
-  // Photos of the space are not of a cut, so they have no service
+  // Photos of barbers at work are not of one service, so they have none
   const service = LOOKBOOK_SERVICES[category];
   const href = service
     ? bookingHref({ service, barber: barberId })
@@ -64,8 +64,7 @@ export function LookDialog({
           <Photo
             src={imageUrl}
             alt=""
-            // Wide photos are cropped to the frame, so ask for a larger file
-            sizes="(min-width: 48rem) 900px, 150vw"
+            sizes="(min-width: 48rem) 540px, 100vw"
             className="photo-settle object-cover"
           />
         </div>
