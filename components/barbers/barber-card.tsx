@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { BarberPhoto } from "@/components/barbers/barber-photo";
-import { NextSlot } from "@/components/site/next-slot";
+import { NextSlot, NextSlotSkeleton } from "@/components/site/next-slot";
 import { buttonVariants } from "@/components/ui/button";
 import { bookingHref } from "@/lib/booking";
 import { cn } from "@/lib/utils";
@@ -25,7 +25,7 @@ export function BarberCard({ barber }: { barber: Barber }) {
         <p className="type-body-sm border-t border-outline-variant pt-4 text-on-surface-variant">
           Next opening
           <span className="type-label-lg block text-on-surface tabular-nums">
-            <Suspense fallback="Checking times…">
+            <Suspense fallback={<NextSlotSkeleton />}>
               <NextSlot barberIds={[barber.id]} />
             </Suspense>
           </span>

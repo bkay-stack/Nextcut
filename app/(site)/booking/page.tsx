@@ -2,8 +2,8 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { BookingForm } from "@/components/booking/booking-form";
+import { BookingSkeleton } from "@/components/booking/booking-skeleton";
 import { PageTransition } from "@/components/motion/page-transition";
-import { Skeleton } from "@/components/ui/skeleton";
 import { getOpenDays, toShopTime } from "@/lib/availability";
 import { getBarbers, getServices, getShop } from "@/lib/data/shop";
 
@@ -22,7 +22,7 @@ export default function BookingPage({ searchParams }: PageProps<"/booking">) {
             No account needed.
           </p>
         </div>
-        <Suspense fallback={<Skeleton className="h-150 rounded-md" />}>
+        <Suspense fallback={<BookingSkeleton />}>
           <BookingLoader searchParams={searchParams} />
         </Suspense>
       </div>

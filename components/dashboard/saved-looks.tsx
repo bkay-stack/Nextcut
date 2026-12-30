@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { Photo } from "@/components/site/photo";
 import { ROUTES } from "@/constants/routes";
 import type { LookbookItem } from "@/types";
 
@@ -24,10 +24,9 @@ export function SavedLooks({ looks }: { looks: LookbookItem[] }) {
         {looks.map(({ id, title, imageUrl }) => (
           <li key={id} className="group/photo cursor-pointer space-y-1.5">
             <div className="relative aspect-square overflow-hidden rounded border border-outline-variant">
-              <Image
+              <Photo
                 src={imageUrl}
                 alt=""
-                fill
                 sizes="(min-width: 64rem) 160px, 50vw"
                 className="object-cover photo-zoom"
               />

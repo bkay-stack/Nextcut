@@ -1,3 +1,9 @@
+import atelierInterior from "@/public/images/sample/atelier-interior.jpg";
+import beardSculpt from "@/public/images/sample/beard-sculpt.jpg";
+import cedarLinen from "@/public/images/sample/cedar-linen.jpg";
+import crownTaper from "@/public/images/sample/crown-taper.jpg";
+import lowDropFade from "@/public/images/sample/low-drop-fade.jpg";
+import waveTaper from "@/public/images/sample/wave-taper.jpg";
 import type {
   Barber,
   LookbookItem,
@@ -109,37 +115,37 @@ const LOOKBOOK: LookbookItem[] = [
     id: "high-skin-fade",
     title: "High Skin Fade",
     category: "skin-fades",
-    imageUrl: "/images/sample/low-drop-fade.jpg",
+    imageUrl: lowDropFade.src,
   },
   {
     id: "oak-suite",
     title: "SoHo Oak Suite",
     category: "atelier-space",
-    imageUrl: "/images/sample/atelier-interior.jpg",
+    imageUrl: atelierInterior.src,
   },
   {
     id: "sculpted-tapered-afro",
     title: "Sculpted Tapered Afro",
     category: "tapered-afro",
-    imageUrl: "/images/sample/crown-taper.jpg",
+    imageUrl: crownTaper.src,
   },
   {
     id: "razor-beard-sculpt",
     title: "Razor Beard Sculpt",
     category: "beard-sculpt",
-    imageUrl: "/images/sample/beard-sculpt.jpg",
+    imageUrl: beardSculpt.src,
   },
   {
     id: "cedar-linen",
     title: "Cedar & Linen Ritual",
     category: "atelier-space",
-    imageUrl: "/images/sample/cedar-linen.jpg",
+    imageUrl: cedarLinen.src,
   },
   {
     id: "wave-taper",
     title: "360 Wave Temple Taper",
     category: "skin-fades",
-    imageUrl: "/images/sample/wave-taper.jpg",
+    imageUrl: waveTaper.src,
   },
 ];
 

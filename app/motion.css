@@ -109,6 +109,22 @@
     }
   }
 
+  /* ---- While loading ---- */
+
+  .skeleton-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, white 70%, transparent),
+      transparent
+    );
+    transform: translateX(-100%);
+    animation: motion-shimmer 1600ms ease-in-out infinite;
+  }
+
   /* ---- Always moving ---- */
 
   .marquee-track {
@@ -117,6 +133,23 @@
   .marquee:hover .marquee-track,
   .marquee[data-paused] .marquee-track {
     animation-play-state: paused;
+  }
+}
+
+/* Fades off a photo once it has loaded, and never covers it without scripts */
+.photo-skeleton {
+  transition:
+    opacity 400ms var(--ease-atelier),
+    visibility 400ms;
+  &[data-settled] {
+    opacity: 0;
+    visibility: hidden;
+  }
+  &[data-settled]::after {
+    animation: none;
+  }
+  @media (scripting: none) {
+    display: none;
   }
 }
 
@@ -190,6 +223,9 @@
     opacity: 0;
     transform: translate(var(--x), var(--y)) rotate(var(--turn));
   }
+}
+@keyframes motion-shimmer {
+  60%, to { transform: translateX(100%); }
 }
 @keyframes motion-parallax {
   from { transform: translateY(-6%) scale(1.14); }

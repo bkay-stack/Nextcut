@@ -1,7 +1,8 @@
-import Image from "next/image";
 import { DirectionsLink } from "@/components/site/directions-link";
+import { Photo } from "@/components/site/photo";
 import { Reveal } from "@/components/motion/reveal";
 import { formatHours } from "@/lib/format";
+import map from "@/public/images/sample/map.jpg";
 import type { Shop } from "@/types";
 
 export function VisitCard({ shop }: { shop: Shop }) {
@@ -12,10 +13,9 @@ export function VisitCard({ shop }: { shop: Shop }) {
     >
       <Reveal className="grid overflow-hidden rounded-md border border-outline-variant bg-surface-container-low lg:grid-cols-12">
         <div className="group/photo cursor-pointer relative h-48 overflow-hidden sm:h-72 lg:col-span-7 lg:h-auto lg:min-h-95">
-          <Image
-            src="/images/sample/map.jpg"
+          <Photo
+            src={map}
             alt=""
-            fill
             sizes="(min-width: 64rem) 60vw, 100vw"
             className="parallax photo-zoom object-cover lg:object-bottom"
           />

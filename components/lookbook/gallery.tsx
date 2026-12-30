@@ -1,11 +1,11 @@
 "use client";
 
 import { startTransition, useState, ViewTransition } from "react";
-import Image from "next/image";
 import { LookDialog } from "@/components/lookbook/look-dialog";
 import { Reveal } from "@/components/motion/reveal";
 import { ALL, FilterPills } from "@/components/site/filter-pills";
 import { PageHeading } from "@/components/site/page-heading";
+import { Photo } from "@/components/site/photo";
 import { LOOKBOOK_CATEGORIES } from "@/constants/booking";
 import type { Barber, LookbookCategory, LookbookItem } from "@/types";
 
@@ -54,10 +54,9 @@ export function Gallery({
               className="group/photo cursor-pointer flex flex-col overflow-hidden rounded-md border border-outline-variant bg-surface-container-low"
             >
               <div className="relative aspect-3/4 overflow-hidden">
-                <Image
+                <Photo
                   src={item.imageUrl}
                   alt=""
-                  fill
                   loading={index < 2 ? "eager" : "lazy"}
                   // Wide photos are cropped to the tile, so ask for a larger file
                   sizes={

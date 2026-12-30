@@ -2,9 +2,9 @@
 
 import { useRef, useState } from "react";
 import { X } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Photo } from "@/components/site/photo";
 import { buttonVariants } from "@/components/ui/button";
 import {
   Dialog,
@@ -61,10 +61,9 @@ export function LookDialog({
         className="max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto p-0 duration-surface-enter ease-atelier sm:max-w-md md:max-w-4xl md:grid-cols-[1.2fr_1fr]"
       >
         <div className="relative h-[55dvh] overflow-hidden md:h-[min(80dvh,42rem)]">
-          <Image
+          <Photo
             src={imageUrl}
             alt=""
-            fill
             // Wide photos are cropped to the frame, so ask for a larger file
             sizes="(min-width: 48rem) 900px, 150vw"
             className="photo-settle object-cover"

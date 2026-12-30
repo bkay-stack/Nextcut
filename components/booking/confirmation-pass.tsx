@@ -4,11 +4,11 @@ import { useSyncExternalStore } from "react";
 import { CalendarPlus, CircleCheck } from "lucide-react";
 import Link from "next/link";
 import { BarberPhoto } from "@/components/barbers/barber-photo";
+import { ConfirmationSkeleton } from "@/components/booking/confirmation-skeleton";
 import { Burst } from "@/components/motion/burst";
 import { DirectionsLink } from "@/components/site/directions-link";
 import { PreviewNotice } from "@/components/site/preview-notice";
 import { buttonVariants } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { ROUTES } from "@/constants/routes";
 import { toCalendarFile } from "@/lib/calendar";
 import { formatDate, formatPrice, formatTime } from "@/lib/format";
@@ -27,7 +27,7 @@ export function ConfirmationPass({ shop }: { shop: Shop }) {
   );
 
   if (saved === undefined) {
-    return <Skeleton className="h-150 w-full max-w-xl rounded-md" />;
+    return <ConfirmationSkeleton />;
   }
   if (saved === null) {
     return (
