@@ -51,6 +51,9 @@ export function Gallery({
             <Reveal
               as="li"
               index={index % 3}
+              // The rows in view at first. By place in the full list, which
+              // filtering leaves alone, so no photo moves in twice
+              immediate={items.indexOf(item) < 4}
               className="group/photo cursor-pointer flex flex-col overflow-hidden rounded-md border border-outline-variant bg-surface-container-low"
             >
               <div className="relative aspect-3/4 overflow-hidden">

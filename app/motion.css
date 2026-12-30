@@ -62,6 +62,17 @@
     animation: motion-burst 1100ms var(--ease-atelier) 450ms backwards;
   }
 
+  /* The scroll entrances below, for what is already on screen */
+  [data-enter="rise"] {
+    animation: motion-enter 700ms var(--ease-atelier) backwards;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+  [data-enter="photo"] > * {
+    animation:
+      motion-wipe-up 1000ms var(--ease-atelier) backwards,
+      motion-enter-photo 1600ms var(--ease-atelier) backwards;
+  }
+
   /* ---- On scroll ---- */
 
   /* Without scripts nothing would ever show these, so only hide them with scripts */
@@ -194,6 +205,12 @@
 
 @keyframes motion-rise {
   from { opacity: 0; transform: translateY(28px); }
+}
+@keyframes motion-enter {
+  from { opacity: 0; transform: translateY(40px); }
+}
+@keyframes motion-enter-photo {
+  from { scale: 1.2; }
 }
 @keyframes motion-line {
   from { transform: translateY(105%); }

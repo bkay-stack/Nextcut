@@ -37,6 +37,7 @@ export function Philosophy({ as: Heading = "h2" }: { as?: "h1" | "h2" }) {
         </div>
         <Reveal
           kind="photo"
+          immediate
           className="group/photo cursor-pointer relative h-56 overflow-hidden rounded-md border border-outline-variant sm:h-80 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:h-115"
         >
           <div className="absolute inset-0">
