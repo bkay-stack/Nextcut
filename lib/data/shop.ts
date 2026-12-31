@@ -1,4 +1,13 @@
+import lowFadeWaves from "@/public/images/low-fade-waves.jpg";
+import dropFadeWaves from "@/public/images/drop-fade-waves.jpg";
+import highFade from "@/public/images/high-fade.jpg";
+import lowFadeSpongeRoll from "@/public/images/low-fade-sponge-roll.jpg";
+import mohawk from "@/public/images/mohawk.jpg";
+import lowFadeTwistRoll from "@/public/images/low-fade-twist-roll.jpg";
+import brushFadeCoils from "@/public/images/brush-fade-coils.jpg";
+import taperFade from "@/public/images/taper-fade.jpg";
 import beardSculpt from "@/public/images/beard-sculpt.jpg";
+import buzzCutPhoto from "@/public/images/buzz-cut-photo.jpg";
 import clipperLineUp from "@/public/images/clipper-line-up.jpg";
 import curlyFade from "@/public/images/curly-fade.jpg";
 import flatTopAfro from "@/public/images/flat-top-afro.jpg";
@@ -117,6 +126,60 @@ const BARBERS: Barber[] = [
  * shop's own work. They are not by its barbers, so leave barberId out.
  */
 const LOOKBOOK: LookbookItem[] = [
+  {
+    id: "low-fade-waves",
+    title: "Low Fade + Waves",
+    category: "skin-fades",
+    image: lowFadeWaves,
+  },
+  {
+    id: "drop-fade-waves",
+    title: "Drop Fade + Waves",
+    category: "skin-fades",
+    image: dropFadeWaves,
+  },
+  {
+    id: "high-fade",
+    title: "High Fade",
+    category: "skin-fades",
+    image: highFade,
+  },
+  {
+    id: "low-fade-sponge-roll",
+    title: "Low Fade + Sponge Roll",
+    category: "skin-fades",
+    image: lowFadeSpongeRoll,
+  },
+  {
+    id: "mohawk",
+    title: "Mohawk",
+    category: "skin-fades",
+    image: mohawk,
+  },
+  {
+    id: "low-fade-twist-roll",
+    title: "Low Fade + Twist Roll",
+    category: "skin-fades",
+    image: lowFadeTwistRoll,
+  },
+  {
+    id: "brush-fade-coils",
+    title: "Brush Fade + Coils",
+    category: "skin-fades",
+    image: brushFadeCoils,
+  },
+  {
+    id: "taper-fade",
+    title: "Taper Fade",
+    category: "skin-fades",
+    image: taperFade,
+  },
+  {
+    id: "buzz-cut-photo",
+    title: "Buzz Cut",
+    category: "skin-fades",
+    image: buzzCutPhoto,
+  },
   {
     id: "low-fade",
     title: "Low Fade",

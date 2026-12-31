@@ -93,7 +93,7 @@ Run `npm run lint`, `npm test` and `npm run build` before you open a pull reques
 
 ## Photo credits
 
-All photos of people except `low-fade.jpg` and `high-taper-fade-beard.jpg` are free Unsplash photos. None are of the shop or its barbers. Replace them with the shop's own when there are some.
+Photos of people that link to Unsplash below are free to use. The owner chose the others and says the site may use them. None are of the shop or its barbers. Replace them with the shop's own when there are some.
 
 | Photo | Shown on | By |
 | --- | --- | --- |
@@ -104,6 +104,15 @@ All photos of people except `low-fade.jpg` and `high-taper-fade-beard.jpg` are f
 | `skin-fade.jpg` | Lookbook, dashboard | [Ibrahim Nkrumah-Boateng](https://unsplash.com/photos/2ceeRTLilCg) |
 | `flat-top-afro.jpg` | Lookbook, dashboard | [Joshua hansome Adroit](https://unsplash.com/photos/5RgtC-H85xY) |
 | `beard-sculpt.jpg` | Lookbook | [Osheen Turnbull](https://unsplash.com/photos/85rUAzBoRSo) |
+| `low-fade-waves.jpg` | Lookbook | Found on [Pinterest](https://www.pinterest.com/tjaeshingles/waves/), photographer not recorded. The owner says the site may use it |
+| `drop-fade-waves.jpg` | Lookbook | Found on [Pinterest](https://www.pinterest.com/ideas/wave-fade-haircut/924672530939/), photographer not recorded. The owner says the site may use it |
+| `high-fade.jpg` | Lookbook | Found on [Pinterest](https://www.pinterest.com/ideas/high-top-fade-hairstyle-for-black-men/954371437861/), photographer not recorded. The owner says the site may use it |
+| `low-fade-sponge-roll.jpg` | Lookbook | Found on [Pinterest](https://www.pinterest.com/pin/42854633947817372/), photographer not recorded. The owner says the site may use it |
+| `mohawk.jpg` | Lookbook | Found on [Pinterest](https://www.pinterest.com/ideas/black-mens-mohawks-hairstyles/925923606790/), photographer not recorded. The owner says the site may use it |
+| `low-fade-twist-roll.jpg` | Lookbook | Found on [Pinterest](https://www.pinterest.com/pin/1055599900333008/), photographer not recorded. The owner says the site may use it |
+| `brush-fade-coils.jpg` | Lookbook | Found on [Pinterest](https://www.pinterest.com/ideas/finger-coils-taper-fade/924714305474/), photographer not recorded. The owner says the site may use it |
+| `taper-fade.jpg` | Lookbook | Found on [Pinterest](https://www.pinterest.com/ideas/short-taper-black/934283267205/), photographer not recorded. The owner says the site may use it |
+| `buzz-cut-photo.jpg` | Lookbook | Supplied by the owner, who says the site may use it |
 | `low-fade.jpg` | Lookbook | From [Pinterest](https://www.pinterest.com/pin/420312577749024557/), linked to VAGA men's magazine. The owner says the site may use it |
 | `high-taper-fade-beard.jpg` | Lookbook | Supplied by the owner, who says the site may use it |
 | `waves.jpg` | Lookbook | [Kingsley Osei-Abrah](https://unsplash.com/photos/9KmzY22Tz-4) |
