@@ -7,6 +7,8 @@ const bebasNeue = Bebas_Neue({
   variable: "--font-bebas-neue",
   subsets: ["latin"],
   weight: "400",
+  // The automatic stand-in is too wide for this font. globals.css has our own
+  adjustFontFallback: false,
 });
 
 const inter = Inter({

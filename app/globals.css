@@ -6,6 +6,20 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
+ * Shown until Bebas Neue arrives. Its capitals are about 57% as wide as Arial's,
+ * so at this size the text takes up the same room and nothing jumps. The ascent
+ * and descent are Bebas Neue's 0.9 and 0.3, divided by 0.57.
+ */
+@font-face {
+  font-family: "Heading Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 57%;
+  ascent-override: 157.9%;
+  descent-override: 52.6%;
+  line-gap-override: 0%;
+}
+
+/*
  * Design tokens that become Tailwind utilities, e.g. bg-surface-container,
  * p-gutter-md, rounded-md, ease-atelier, duration-surface-enter, max-w-page.
  */
@@ -78,7 +92,7 @@
 /* Fonts and the semantic colour names used by the shadcn/ui components */
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-bebas-neue), Impact, sans-serif;
+  --font-heading: var(--font-bebas-neue), "Heading Fallback", Impact, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
