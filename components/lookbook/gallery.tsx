@@ -62,6 +62,7 @@ export function Gallery({
                   alt=""
                   loading={index < 2 ? "eager" : "lazy"}
                   sizes="(min-width: 64rem) 33vw, 50vw"
+                  quality={85}
                   className="object-cover photo-zoom"
                 />
                 <LookDialog item={item} credit={credit(item)} />
