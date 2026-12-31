@@ -9,6 +9,17 @@ import { Photo } from "@/components/site/photo";
 import { LOOKBOOK_CATEGORIES } from "@/constants/booking";
 import type { Barber, LookbookCategory, LookbookItem } from "@/types";
 
+/**
+ * How wide a photo is shown: the page, less its padding and the gaps, shared by
+ * the columns. Keep in step with the grid below and the padding of the page.
+ */
+const TILE_SIZES = [
+  "(min-width: 80rem) 24rem",
+  "(min-width: 64rem) calc((100vw - 9rem) / 3)",
+  "(min-width: 48rem) calc((100vw - 7.5rem) / 2)",
+  "calc((100vw - 3.25rem) / 2)",
+].join(", ");
+
 export function Gallery({
   items,
   barbers,
@@ -60,8 +71,10 @@ export function Gallery({
                 <Photo
                   src={item.image}
                   alt=""
+                  // The first row on phones goes ahead of the scripts
                   loading={index < 2 ? "eager" : "lazy"}
-                  sizes="(min-width: 64rem) 33vw, 50vw"
+                  fetchPriority={index < 2 ? "high" : undefined}
+                  sizes={TILE_SIZES}
                   quality={85}
                   className="object-cover photo-zoom"
                 />
