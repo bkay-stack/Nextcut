@@ -11,8 +11,8 @@ export function VisitCard({ shop }: { shop: Shop }) {
       aria-labelledby="visit-heading"
       className="mx-auto w-full max-w-page px-5 py-14 md:px-12 md:py-24"
     >
-      <Reveal className="grid overflow-hidden rounded-md border border-outline-variant bg-surface-container-low lg:grid-cols-12">
-        <div className="group/photo cursor-pointer relative h-48 overflow-hidden sm:h-72 lg:col-span-7 lg:h-auto lg:min-h-95">
+      <Reveal className="grid cursor-pointer overflow-hidden rounded-md border border-outline-variant bg-surface-container-low lg:grid-cols-12">
+        <div className="group/photo relative h-48 overflow-hidden sm:h-72 lg:col-span-7 lg:h-auto lg:min-h-95">
           <Photo
             src={map}
             alt=""
