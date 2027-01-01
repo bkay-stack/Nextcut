@@ -1,8 +1,7 @@
 import { DirectionsLink } from "@/components/site/directions-link";
-import { Photo } from "@/components/site/photo";
+import { ShopMap } from "@/components/site/shop-map";
 import { Reveal } from "@/components/motion/reveal";
 import { formatHours } from "@/lib/format";
-import map from "@/public/images/sample/map.jpg";
 import type { Shop } from "@/types";
 
 export function VisitCard({ shop }: { shop: Shop }) {
@@ -12,13 +11,8 @@ export function VisitCard({ shop }: { shop: Shop }) {
       className="mx-auto w-full max-w-page px-5 py-14 md:px-12 md:py-24"
     >
       <Reveal className="grid cursor-pointer overflow-hidden rounded-md border border-outline-variant bg-surface-container-low lg:grid-cols-12">
-        <div className="group/photo relative h-48 overflow-hidden sm:h-72 lg:col-span-7 lg:h-auto lg:min-h-95">
-          <Photo
-            src={map}
-            alt=""
-            sizes="(min-width: 64rem) 60vw, 100vw"
-            className="parallax photo-zoom object-cover lg:object-bottom"
-          />
+        <div className="relative h-64 overflow-hidden sm:h-72 lg:col-span-7 lg:h-auto lg:min-h-95">
+          <ShopMap shop={shop} />
         </div>
         <div className="flex flex-col items-start gap-6 border-outline-variant p-6 max-lg:border-t md:p-10 lg:col-span-5 lg:border-l">
           <div className="w-full space-y-4">

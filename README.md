@@ -49,7 +49,7 @@ Then open [http://localhost:3000](http://localhost:3000). There are no environme
 | Open times | Worked out from the opening hours and a fixed list of sample bookings | Real appointments |
 | Accounts | The sign-in page is a design, with its buttons turned off | A sign-in service |
 | Dashboard | Shows one sample client and is open to anyone | Real client data, behind sign-in |
-| Shop details | The barbers' names are real. The address, phone number, prices, hours and rating are samples. | The shop's own details |
+| Shop details | The barbers' names and the address are real. The phone number, prices, hours and rating are samples. | The shop's own details |
 
 The booking, confirmation and sign-in pages say on screen that they are not connected yet, through the `PreviewNotice` component. Remove each notice when its feature becomes real.
 
@@ -117,4 +117,4 @@ Photos of people that link to Unsplash below are free to use. The owner chose th
 | `high-taper-fade-beard.jpg` | Lookbook | Supplied by the owner, who says the site may use it |
 | `waves.jpg` | Lookbook | [Kingsley Osei-Abrah](https://unsplash.com/photos/9KmzY22Tz-4) |
 
-`sample/map.jpg` is a placeholder whose source is not recorded, so replace it before launch and do not reuse it.
+The map on the About page is a live Google map of the address in `lib/data/shop.ts`. It needs no key.

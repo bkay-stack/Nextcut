@@ -4,7 +4,8 @@ import { getOpenDays, getOpenSlots, toShopTime } from "@/lib/availability";
 import { toCalendarFile } from "@/lib/calendar";
 import { getShop } from "@/lib/data/shop";
 
-const shop = await getShop();
+// A time zone whose clocks change, unlike the shop's own, so summer is tested too
+const shop = { ...(await getShop()), timeZone: "America/New_York" };
 const barberIds = ["kevin", "evans", "tony"];
 // A Thursday
 const now = { date: "2027-01-07", time: "12:00" };
