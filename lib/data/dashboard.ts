@@ -16,7 +16,7 @@ const SAMPLE_DASHBOARD: Dashboard = {
   },
   shop: {
     name: "SoHo Flagship",
-    address: "142 Mercer St, Suite 2B • New York, NY 10012",
+    address: "University of Benin • Benin City, Edo State",
   },
   preferredBarber: {
     ...KEVIN,

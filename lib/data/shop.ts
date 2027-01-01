@@ -23,16 +23,16 @@ import type {
 } from "@/types";
 
 /*
- * Sample data until there is a database. The barbers
- * are real. Everything else is invented, so replace it before launch.
+ * Sample data until there is a database. The barbers and the address are real.
+ * Everything else is invented, so replace it before launch.
  */
 
 const SHOP: Shop = {
   name: "SoHo Flagship Sanctuary",
-  street: "142 Mercer Street, Suite 2B",
-  city: "New York, NY 10012",
+  street: "University of Benin",
+  city: "Benin City, Edo State",
   phone: "+1 (212) 555-0194",
-  timeZone: "America/New_York",
+  timeZone: "Africa/Lagos",
   rating: 4.9,
   hours: [
     {
