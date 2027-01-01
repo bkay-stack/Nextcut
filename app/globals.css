@@ -339,12 +339,14 @@
   letter-spacing: 1.2px;
 }
 
-/* Cards */
+/* Cards, which show the hand like links and buttons do */
 @utility panel {
   background: var(--color-surface-container-low);
   border: 1px solid var(--color-outline-variant);
+  cursor: pointer;
 }
 @utility panel-accent {
   background: var(--color-surface-container-low);
   border: 1px solid color-mix(in srgb, var(--color-brand) 80%, transparent);
+  cursor: pointer;
 }
